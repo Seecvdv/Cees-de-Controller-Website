@@ -52,31 +52,35 @@
     <div class="wrap">
       <a href="index.html" class="logo">Cees <i>de</i> Controller</a>
       <ul><li><a href="diensten.html">Projecten</a></li><li><a href="odoo.html">Odoo</a></li><li><a href="over-cees.html">Over</a></li><li><a href="blog/index.html">Blog</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul>
-      <a class="btn" href="https://calendly.com/cees-ceesdecontroller/30min" target="_blank" rel="noopener">Plan een intake</a>
+      <a class="btn" href="https://calendly.com/cees-ceesdecontroller/30min" target="_blank" rel="noopener">Plan een kennismaking</a>
       <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
     </div>
   </nav>
-  <div class="mobile-menu" id="mobile-menu"><a href="diensten.html">Projecten</a><a href="odoo.html">Odoo</a><a href="over-cees.html">Over</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a><a class="btn" href="https://calendly.com/cees-ceesdecontroller/30min" target="_blank" rel="noopener">Plan een intake</a></div>
+  <div class="mobile-menu" id="mobile-menu"><a href="diensten.html">Projecten</a><a href="odoo.html">Odoo</a><a href="over-cees.html">Over</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a><a class="btn" href="https://calendly.com/cees-ceesdecontroller/30min" target="_blank" rel="noopener">Plan een kennismaking</a></div>
   <main id="inhoud">
 
     <section class="page-head">
       <div class="wrap">
-        <h1>Zullen we even <em>bellen?</em></h1>
-        <p class="lead">Wil je een financieel project bespreken of de Grip-scan aanvragen? Plan een gesprek van 30 minuten of stuur een bericht. Ik reageer binnen één werkdag.</p>
+        <h1>Waar kan ik je mee <em>helpen?</em></h1>
+        <p class="lead">Bespreek je financiële project tijdens een gratis kennismaking of stuur me een bericht. Wil je de Grip-scan aanvragen? Dan stemmen we samen af of we online of op locatie afspreken.</p>
+        <div class="actions">
+          <a class="btn" href="https://calendly.com/cees-ceesdecontroller/30min" target="_blank" rel="noopener">Bespreek je project</a>
+          <a class="btn btn-line" href="contact.html?onderwerp=quickscan#contactformulier">Vraag de Grip-scan aan</a>
+        </div>
       </div>
     </section>
 
     <section>
       <div class="wrap split-even">
         <div>
-          <h2 style="font-size:2rem">Direct inplannen</h2>
+          <h2 style="font-size:2rem">Kennismaken</h2>
           <p class="soft" style="margin-top:1rem">Kies zelf een moment. Het gesprek is gratis en je zit nergens aan vast.</p>
           <ul class="list" style="margin:2rem 0">
             <li>30 minuten, via video of telefoon</li>
-            <li>Ik stel vragen, jij vertelt waar je tegenaan loopt</li>
-            <li>Na het gesprek weet je wat je van mij kunt verwachten</li>
+            <li>We bespreken je vraag en wat je wilt bereiken</li>
+            <li>We bespreken welke vervolgstap past</li>
           </ul>
-          <a class="btn" href="https://calendly.com/cees-ceesdecontroller/30min" target="_blank" rel="noopener">Plan een gratis intake</a>
+          <a class="link" href="contact.html?onderwerp=project#contactformulier">Stuur een bericht over je project</a>
           <div style="margin-top:3.5rem">
             <h3 style="font-size:1.3rem">Of rechtstreeks</h3>
             <p class="soft" style="margin-top:0.75rem"><a class="link" href="mailto:cees@ceesdecontroller.nl">cees@ceesdecontroller.nl</a><br /><a class="link" href="tel:+31640582472">06 40 58 24 72</a><br />Heuveloord 25 J, 3523 CK Utrecht</p>
@@ -89,14 +93,18 @@
             <div class="field"><label for="email">E-mailadres *</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
             <div class="field"><label for="telefoon">Telefoonnummer</label><input id="telefoon" name="telefoon" type="tel" autocomplete="tel" /></div>
             <div class="field"><label for="bedrijf">Bedrijfsnaam</label><input id="bedrijf" name="bedrijf" type="text" autocomplete="organization" /></div>
-            <div class="field"><label for="onderwerp">Waar gaat het over?</label><select id="onderwerp" name="onderwerp"><option value="Kennismaken">Kennismaken</option><option value="Grip-scan" data-key="quickscan">Grip-scan</option><option value="Project">Een financieel project</option><option value="Anders">Anders</option></select></div>
-            <div class="field"><label for="bericht">Waar loop je tegenaan? *</label><textarea id="bericht" name="bericht" required></textarea></div>
+            <div class="field"><label for="onderwerp">Waar gaat het over?</label><select id="onderwerp" name="onderwerp"><option value="Kennismaken">Kennismaken</option><option value="Grip-scan" data-key="quickscan" data-heading="Vraag de Grip-scan aan">Grip-scan</option><option value="Project" data-key="project" data-heading="Stuur een bericht over je project">Een financieel project</option><option value="Anders">Anders</option></select></div>
+            <div class="field">
+              <label for="bericht">Wat wil je bespreken? *</label>
+              <p id="grip-scan-toelichting" class="form-note" hidden>Vertel kort wat je merkt of waar je meer grip op wilt. Vermeld je voorkeur voor online of op locatie. Wil je op locatie afspreken, geef dan ook de plaats door.</p>
+              <textarea id="bericht" name="bericht" required></textarea>
+            </div>
             <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr" />
             <input type="hidden" name="from_name" value="Cees de Controller website" />
             <input type="hidden" name="subject" value="Nieuw bericht via contactformulier" />
             <div><button class="btn" type="submit">Verstuur bericht</button></div>
             <p class="form-note">Door te versturen ga je akkoord met de <a href="privacy-statement.html">privacyverklaring</a>.</p>
-            <div class="form-success">Bedankt. Ik neem binnen één werkdag contact op.</div>
+            <div class="form-success">Bedankt voor je bericht. Ik neem zo snel mogelijk contact met je op.</div>
             <div class="form-error">Versturen lukte niet. Probeer het opnieuw of mail naar <a href="mailto:cees@ceesdecontroller.nl">cees@ceesdecontroller.nl</a>.</div>
           </form>
         </div>
@@ -136,9 +144,32 @@
   </script>
   <script>
   (function () {
-    // contact.html?onderwerp=quickscan zet het keuzeveld alvast op de Grip-scan
-    var s = document.getElementById('onderwerp'), k = new URLSearchParams(location.search).get('onderwerp');
-    if (s && k) Array.prototype.forEach.call(s.options, function (o) { if (o.getAttribute('data-key') === k) s.value = o.value; });
+    var onderwerp = document.getElementById('onderwerp');
+    var kop = document.getElementById('contactformulier');
+    var toelichting = document.getElementById('grip-scan-toelichting');
+    var bericht = document.getElementById('bericht');
+    var keuze = new URLSearchParams(location.search).get('onderwerp');
+
+    if (keuze) {
+      Array.prototype.forEach.call(onderwerp.options, function (optie) {
+        if (optie.getAttribute('data-key') === keuze) onderwerp.value = optie.value;
+      });
+    }
+
+    function werkFormulierBij() {
+      var optie = onderwerp.options[onderwerp.selectedIndex];
+      var gaatOverScan = optie.getAttribute('data-key') === 'quickscan';
+      kop.textContent = optie.getAttribute('data-heading') || 'Stuur een bericht';
+      toelichting.hidden = !gaatOverScan;
+      if (gaatOverScan) {
+        bericht.setAttribute('aria-describedby', toelichting.id);
+      } else {
+        bericht.removeAttribute('aria-describedby');
+      }
+    }
+
+    onderwerp.addEventListener('change', werkFormulierBij);
+    werkFormulierBij();
   })();
   </script>
   <script>
