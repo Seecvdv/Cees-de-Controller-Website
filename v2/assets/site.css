@@ -212,7 +212,8 @@ a.row:hover { background: var(--paper-2); }
 /* Blogoverzicht */
 .posts { border-top: 1px solid var(--ink); }
 .post { display: grid; grid-template-columns: 1fr; gap: 0.5rem 2rem; padding: 2rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-.post:hover h3 { color: var(--green); }
+.post h2 { font-size: 1.55rem; line-height: 1.18; overflow-wrap: normal; }
+.post:hover h2, .post:hover h3 { color: var(--green); }
 .post .cat { font-size: 0.9rem; color: var(--ink-soft); }
 .post p { color: var(--ink-soft); max-width: 60ch; margin-top: 0.5rem; }
 @media (min-width: 900px) { .post { grid-template-columns: 3fr 9fr; } }
@@ -280,7 +281,7 @@ footer a:hover { text-decoration: underline; }
 .callout a { text-decoration: underline; }
 .kosten-tag { display: inline-block; font-size: 0.92rem; padding: 0.5rem 0.9rem; background: var(--paper-2); margin: 0.25rem 0 1.25rem; }
 .checklist-block { background: var(--paper-2); padding: 1.5rem 1.75rem; margin: 1.5rem 0 2rem; }
-.checklist-block h4 { margin: 0 0 0.75rem; }
+.article-content .checklist-block h3, .checklist-block h4 { font-size: 1.15rem; line-height: 1.25; margin: 0 0 0.75rem; }
 .checklist-block ul { list-style: none; padding: 0; margin: 0; }
 .checklist-block li { padding: 0.5rem 0; border-top: 1px solid var(--line); margin: 0; }
 .checklist-block li:first-child { border-top: 0; }
@@ -306,7 +307,7 @@ thead th { border-bottom: 1px solid var(--ink); font-weight: 600; }
 @media (min-width: 1000px) { .sidebar { position: sticky; top: 100px; align-self: start; } }
 .side-card { padding: 1.25rem 0 1.5rem; border-top: 1px solid var(--line); }
 .side-card:first-child { border-top: 1px solid var(--ink); }
-.side-card h4 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; margin-bottom: 0.75rem; }
+.side-card h2, .side-card h4 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; line-height: 1.25; overflow-wrap: normal; margin-bottom: 0.75rem; }
 .side-card p { color: var(--ink-soft); margin-bottom: 0.75rem; }
 .side-card .text-link { text-decoration: underline; text-underline-offset: 4px; }
 .side-card .btn { padding: 0.8rem 1.1rem; font-size: 0.92rem; }

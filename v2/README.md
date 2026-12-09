@@ -13,16 +13,24 @@ Nieuwe versie van de site, naast de huidige. De live site in de hoofdmap is niet
 
 ## Bekijken
 
-Open `index.html` in deze map met een dubbelklik. De interne navigatie gebruikt relatieve links en werkt lokaal en onder `/v2/`. Een lokale HTTP-preview geeft de beste weergave van 404-routes en formulierinteractie. De checklist-HTML opent de Grip-scan binnen dezelfde site. De PDF verwijst naar de uiteindelijke productie-URL.
+Gebruik de werkmap `Website-V2-concept` op branch `concept/v2-projecten-gripscan`. Open [index.html](index.html) rechtstreeks voor een snelle weergave. Start voor de beoordeling van het manifest en de klantreizen een lokale HTTP-server vanuit de werkmap. Als Python op Windows is geïnstalleerd, kan dat met dit commando in PowerShell.
+
+```powershell
+py -m http.server 8765 --bind 127.0.0.1 --directory v2
+```
+
+Open [de lokale V2-homepage](http://127.0.0.1:8765/). De [checklist-HTML](lead-magnet/checklist.html) opent de Grip-scan binnen dezelfde site. De [checklist-PDF](assets/checklist-7-signalen.pdf) verwijst naar de uiteindelijke productie-URL. Gebruik de lokale preview om de formulieren tot aan de verzendknop te beoordelen.
 
 ## Livegang (checklist)
+
+Zie voor de resultaten en de onafhankelijke acceptatietest de [overdracht naar fase 7](#fase-6--overdracht-naar-fase-7).
 
 Voer deze stappen uit na akkoord op livegang. De [overdracht voor fase 4](#overdracht-fase-4-en-prioriteiten) bevat de SEO-acceptatie en de oude en nieuwe URL's.
 
 1. Maak het productieoverzicht gereed. Behoud `/`, `/blog/` en de bestaande canonieke pagina's. Maak de scan klaar op `grip-scan.html`. Controleer in de conceptbranch alle links, canonicals, metagegevens en de checklistbestanden.
 2. Zet de goedgekeurde V2-bestanden op de definitieve productie-URL's. Verwijder de preview-`noindex` alleen voor productiepagina's die in de index mogen. Houd 404 en achterblijvende preview-HTML uitgesloten.
 3. Behoud `CNAME`, `robots.txt`, `site.webmanifest`, `lead-magnet/` en bestaande doorverwijzingen zoals `contact/`, `gratis-intake/`, `cookiebeleid-eu/`, `privacy-statement-privacyverklaring/` en `blog/controller-vs-boekhouder-vs-accountant.html`. Vernieuw de sitemap met de definitieve canonieke URL's en controleer de routes die op GitHub Pages beschikbaar zijn.
-4. Houd `site.webmanifest` en de Open Graph-afbeelding in de goedgekeurde lichte stijl zodra de bijbehorende assets gereed zijn. Controleer dat onbekende URL's een echte 404 opleveren. Ruim de proefpagina alleen op als die geen functie meer heeft.
+4. Neem het goedgekeurde V2-manifest, de iconen en de V2-deelafbeelding mee naar hun productiepad. Controleer dat onbekende URL's een echte 404 opleveren. Behoud werkende downloads totdat hun vervanging is bevestigd.
 5. Controleer productie-URL's, formulier- en afspraakroutes en de sitemap. Dien de sitemap in nadat productie correct antwoordt. Volg Google URL-inspectie en vergelijk de eerste 28 volledig verwerkte meetdagen met de nulmeting.
 
 ## Implementatieoverzicht commerciële dienstenstructuur
@@ -270,6 +278,59 @@ Bevestig de feitelijke bewaartermijnen, doorgifte en verwerking per aanbieder vo
 - `06c89c4` legt de bestaande fase 3-nulmeting vast, afzonderlijk van de reparaties.
 - `c76c030` bevat de 26 technische bestandswijzigingen onder `v2/`. De wijzigingen raken de scan, de oude previewroute, de 404, navigatie en footerlinks, de drie formulierpagina's, het gedeelde script en CSS, de blogvergelijkingstabel en beide checklistbestanden. Het volledige bestandsoverzicht staat in die commit.
 - Deze README bevat de meetresultaten en fase 5-overdracht. Alle commits blijven lokaal.
+
+## Fase 5 — Overdracht naar fase 6
+
+Deze paragraaf legt de historische stand bij de overdracht vast. De proefbestanden waarnaar hieronder wordt gelinkt, staan naast de lokale Git-werkmap. De goedgekeurde websitebestanden en de actuele acceptatiepunten staan bij [fase 6](#fase-6--overdracht-naar-fase-7).
+
+De visuele beoordeling, voorstellen en technische voorbereiding zijn afgerond op 9 december 2026. Fase 6 start met de besluiten over de productieversie en de livegangacceptatie. De ontwerpvarianten en privacytekst staan ter beoordeling. Positieve feedback op de Open Graph-voorstellen is ontvangen. Een definitieve variantkeuze en toestemming voor verwerking en push staan open.
+
+### Branch en gewijzigde bestanden
+
+- Werk uitsluitend in `concept/v2-projecten-gripscan`. De lokale tip is `39adc37`. Bij de laatste rechtstreekse GitHub-controle wees de bestaande remote conceptbranch nog naar `115f4f0`.
+- De drie lokale commits zijn `06c89c4` (SEO- en GEO-nulmeting), `c76c030` (technische reparaties) en `39adc37` (audit en overdracht). Er is in fase 5 geen nieuwe commit gemaakt. Deze README bevat de enige lokale repositorywijziging voor de overdracht.
+- Controleer na pushakkoord opnieuw de remote ref, de Pages-publicatiebron en eventuele deploytriggers. De recente Pages-deployments kwamen van `main`. Push alleen naar de bestaande conceptbranch zodra duidelijk is dat dat geen publicatie activeert. `main` en de archiefbranch zijn bij de fase 5-werkzaamheden ongemoeid gelaten.
+
+### Opgeleverde voorstellen en tests
+
+De proefbestanden staan naast de Git-werkmap in `Fase-5-voorstellen/`. De [beoordelingsnotitie](../../Fase-5-voorstellen/fase-5-beoordeling.md) bevat de volledige inventaris, visuele controle en privacytekst.
+
+| Onderdeel | Resultaat en open besluit |
+| --- | --- |
+| Open Graph en LinkedIn | [Drie lichte varianten](../../Fase-5-voorstellen/open-graph-op-mobiel.jpg), elk 1200 × 630 px. B gebruikt de bestaande portretfoto en heeft ook een [LinkedIn-versie](../../Fase-5-voorstellen/linkedin-voorstel.png) van 1200 × 627 px. Kies één OG-variant en bevestig verwerking van de deelmetadata. Odoo mist momenteel een OG-afbeelding. Bestaande metadata op andere pagina's verwijst naar de donkere afbeelding en gebruikt de oude positionering in de afbeeldingsalttekst. |
+| Iconen en manifest | [Icoonvoorstel](../../Fase-5-voorstellen/iconen-voorstel.jpg) en [V2-webmanifest](../../Fase-5-voorstellen/controle/site.webmanifest) liggen klaar. De bestanden voor 16, 32, 180, 192 en 512 px staan in de proefmap. Na akkoord kunnen de V2-verwijzingen worden toegevoegd of bijgewerkt. |
+| Checklist | [Proef-PDF](../../Fase-5-voorstellen/checklist-7-signalen-voorstel.pdf) en [mobiele HTML-proef](../../Fase-5-voorstellen/checklist-mobiel.png) gebruiken Fraunces, Inter en de actuele Fractional CFO-positionering. Alle vijf pagina's visueel gecontroleerd. De zeven signalen zijn inhoudelijk behouden en elk signaal staat volledig op één pagina. Home-, Grip-scan- en Calendly-links zijn gecontroleerd. De proef-PDF is circa 98 kB, tegenover circa 153 kB voor het huidige bestand. De scanlink in de PDF hoort pas extern in gebruik zodra de productie-URL werkt. |
+| V2-pagina's | 22 pagina's geladen bij 1440, 390 en 320 px in Chrome op Windows. Geen paginabrede overloop, defecte direct geladen afbeeldingen of ontbrekende alt-attributen waargenomen. Mobiele navigatie, skiplink en onderwerpkeuze Project en Grip-scan werkten. De oude preview-scanroute is als omleiding getest. De bestaande knoppen, kleuren, fotografie en commerciële tekst zijn het uitgangspunt. Acht pagina's hebben nog sprongen in kopniveaus. Fysieke telefoon, Safari, schermlezer en werkelijk LinkedIn-deelvoorbeeld staan open. |
+| Visitekaartjes | [Drie dubbelzijdige proefontwerpen en bronnen](../../Fase-5-voorstellen/Visitekaartjes/visitekaartjes-notitie.md) liggen buiten Git. De QR-code in elke variant opent de homepage. De kaartkeuze en drukklare PDF zijn een afzonderlijk traject zonder afhankelijkheid voor website-livegang. Nieuwe foto's, testimonials en uitgebreide klantcases zijn evenmin een vereiste voor livegang. |
+
+### Fase 6 — Volgorde voor vrijgave
+
+1. **Verwerk de goedgekeurde wijzigingen in de conceptpreview.** Leg de keuze voor Open Graph, LinkedIn, iconen, manifest en checklist vast. Controleer daarna de bestandspaden en metadata van de gekozen assets en herhaal de belangrijkste mobiele klantreizen. Pas de privacyverklaring pas aan na akkoord op de tekst en bevestiging van grondslag, bewaartermijn, toepasselijke verwerkersafspraken en eventuele doorgifte voor Web3Forms en Calendly.
+2. **Beslis wat met publieke previewbestanden gebeurt.** De openbare HTML-checklist gaf bij de fase 5-controle HTTP 200 zonder `noindex`. De lokale checklist bevat al `noindex, nofollow`. Beide preview-pdf's gaven HTTP 200 zonder `X-Robots-Tag`. Haal ongewenste preview-pdf's bij een goedgekeurde uitrol uit de publicatiebron en controleer op een echte 404 of 410. Regel vóór verwijdering een werkend alternatief voor de bestaande AI-zelfcheckdownload. Een bereikbaar te houden PDF heeft `X-Robots-Tag: noindex` nodig vanaf een host of voorliggende dienst die de header kan instellen. Laat de URL crawlbaar zolang Google de uitsluiting moet verwerken. [Google over indexering van PDF's](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+3. **Zet na afzonderlijk livegangakkoord de productieroutes samen over.** `v2/grip-scan.html` bevat de definitieve canonical, `og:url` en Service-URL. De rootvarianten `/grip-scan.html` en `/quickscan.html` gaven in fase 5 nog 404. Bereid een directe omleiding voor vanaf de oude scanroutes. Gebruik een 301 of 308 als de host dat ondersteunt. Op GitHub Pages kan het [statische redirectvoorstel](../../Fase-5-voorstellen/livegang/quickscan-redirect-voorstel.html) als terugval dienen. De [sitemapvoorbereiding](../../Fase-5-voorstellen/livegang/sitemap-voorstel.xml) voegt de Grip-scan toe aan de 19 bestaande URL's. Controleer productiecanonicals, HTTP-statussen en diepe 404's. Behoud `/`, `/blog/` en het Claude-artikel op `/blog/claude-als-financieel-analist.html`, inclusief de kerninhoud en ankers `#werkt`, `#niet` en `#datalaag`.
+4. **Rond de praktijkacceptatie af.** Gebruik het definitieve domein voor controle op een fysieke telefoon, Safari indien beschikbaar en het LinkedIn-deelvoorbeeld. Controleer na toestemming de ontvangst via Web3Forms, de Calendly-bevestiging, de handmatige checklistlevering en de directe AI-download. Dien de sitemap in nadat de productie-URL's juist antwoorden. Controleer zoekstatus op dag 1 en 7 en vergelijk de eerste 28 volledig verwerkte dagen met de SEO- en GEO-nulmeting.
+
+## Fase 6 — Overdracht naar fase 7
+
+Op 9 december 2026 zijn de fase 5-besluiten bevestigd en verwerkt in de conceptbranch. Gebruik de tip van `concept/v2-projecten-gripscan` als uitgangspunt voor onafhankelijke acceptatie. Die bouwt voort op de nulmeting (`06c89c4`), de technische reparaties (`c76c030`) en de audit (`39adc37`). Vóór de push is de Pages-bron gecontroleerd op `main` en `/`. De enige geregistreerde Actions-workflow was de ingebouwde Pages-workflow en er waren geen repositorywebhooks. De productie-uitrol vereist afzonderlijk akkoord.
+
+### Goedgekeurde wijzigingen en lokale controles
+
+| Onderdeel | Resultaat |
+| --- | --- |
+| Deelafbeelding | [Variant B met portret](assets/og-image.png) is 1200 × 630 px. Op twintig pagina's zijn de Open Graph-verwijzing, afmetingen en bijgewerkte alttekst gecontroleerd, inclusief de aangevulde metadata op Odoo. De definitieve afbeeldings-URL blijft `/assets/og-image.png` op het productiedomein. |
+| Iconen en manifest | [Het V2-manifest](site.webmanifest) is gekoppeld op alle 22 pagina's die inhoud tonen. De vijf PNG-iconen in 16, 32, 180, 192 en 512 px en de relatieve manifestpaden zijn gecontroleerd. De oude scanroute is een omleiding. |
+| Checklist | De [HTML-preview](lead-magnet/checklist.html) behoudt `noindex, nofollow` en opent de V2-homepage en Grip-scan via relatieve links. In Chrome op Windows zijn Fraunces en Inter geladen en alle zeven signaalkoppen aanwezig bij 1440, 390 en 320 px, zonder horizontale overloop. Alle vijf pagina's van de [PDF](assets/checklist-7-signalen.pdf) zijn visueel gecontroleerd. De zeven signaalblokken blijven elk op één pagina en de links naar de homepage, Grip-scan en Calendly zijn aanwezig. Gebruik de PDF voor handmatige levering zodra de productie-URL van de Grip-scan werkt. |
+| Kopstructuur | De acht gemelde pagina's hebben geen sprongen in kopniveau meer. Vóór- en na-screenshots van alle acht pagina's waren pixelgelijk bij 1440 en 390 px in Chrome op Windows. |
+| Klantreizen | Het mobiele menu werkte bij 320 px. De routes vanuit Projecten en de Grip-scan vulden het juiste formulieronderwerp in. Beide PDF-bestanden leverden lokaal een geldige PDF-respons. Er zijn geen formulieren verzonden of afspraken geboekt. De bredere controles uit fase 4 en 5 blijven als uitgangspunt gelden. |
+
+### Onafhankelijke acceptatie en besluiten vóór livegang
+
+- Beoordeel de klantreizen Home, Projecten, Grip-scan, Odoo en Contact op een fysieke telefoon en in Safari indien beschikbaar. Neem een schermlezercontrole van de aangepaste kopstructuur mee. Controleer op het definitieve domein ook het werkelijke LinkedIn-deelvoorbeeld.
+- Bevestig voor Web3Forms en Calendly de grondslag, bewaartermijn, toepasselijke verwerkersafspraken en eventuele doorgifte. Werk de privacyverklaring en waar nodig de formulierverwijzingen vóór livegang inhoudelijk bij. Controleer na toestemming de ontvangst via Web3Forms, de Calendly-bevestiging, de handmatige checklistlevering en de directe AI-zelfcheckdownload.
+- Beslis bij het livegangakkoord welke openbare previewbestanden verdwijnen. Behoud de [AI-zelfcheckdownload](assets/boekhouding-klaar-voor-ai.pdf) totdat een werkend alternatief is gecontroleerd. Verifieer na een goedgekeurde uitrol de status of indexeringsuitsluiting van de oude URL's. Zie de [fase 5-overdracht](#fase-5--overdracht-naar-fase-6) voor de behandeling van PDF's.
+- Zet na afzonderlijk livegangakkoord de definitieve Grip-scan, de omleidingen en de bijgewerkte sitemap samen over. Behoud de homepage, het blog en het [Claude-artikel](blog/claude-als-financieel-analist.html) met de ankers `#werkt`, `#niet` en `#datalaag`. Controleer productiecanonicals, HTTP-statussen en diepe 404's. Dien de sitemap in zodra de productie-URL's correct antwoorden en volg het meetplan van fase 3.
+- Visitekaartjes, de losse LinkedIn-afbeelding, nieuwe foto's, testimonials en uitgebreide klantcases kunnen los van de website worden afgehandeld.
 
 ## Nog te checken of aan te vullen
 
