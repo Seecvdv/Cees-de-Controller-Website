@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- v2 staat nog niet live: noindex weghalen bij livegang (zie v2/README.md) -->
   <meta name="robots" content="noindex, nofollow" />
-  <title>Financiële projecten voor mkb en scale-ups | Cees de Controller</title>
-  <meta content="Hulp bij begrotingen, prognoses, rapportages, dashboards, financiële processen en ERP. Werk projectmatig samen of begin met de Grip-scan." name="description"/>
+  <title>Interim controller inhuren en Fractional CFO | Cees de Controller</title>
+  <meta content="Huur een interim Financial Controller of Business Controller in voor afsluiting, rapportage of verandering. Ook Fractional CFO, Power BI en ERP." name="description"/>
   <link href="https://ceesdecontroller.nl/diensten.html" rel="canonical"/>
-  <meta content="Financiële projecten voor mkb en scale-ups | Cees de Controller" property="og:title"/>
-  <meta content="Hulp bij begrotingen, prognoses, rapportages, dashboards, financiële processen en ERP. Werk projectmatig samen of begin met de Grip-scan." property="og:description"/>
+  <meta content="Interim controller inhuren en Fractional CFO | Cees de Controller" property="og:title"/>
+  <meta content="Tijdelijke versterking bij afsluiting, rapportage of verandering, vooral in de Randstad. Ook Fractional CFO, Power BI en ERP." property="og:description"/>
   <meta content="https://ceesdecontroller.nl/diensten.html" property="og:url"/>
   <meta content="website" property="og:type"/>
   <meta content="https://ceesdecontroller.nl/assets/og-image.png" property="og:image"/>
@@ -25,14 +25,58 @@
   <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/site.css" />
+  <link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/diensten.html" />
+  <link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/services.html" />
+  <meta property="og:locale" content="nl_NL" />
+  <meta property="og:locale:alternate" content="en_GB" />
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Cees de Controller B.V.",
-   "url": "https://ceesdecontroller.nl/diensten.html",
-   "description": "Financiële projecten en de Grip-scan voor mkb en scale-ups. Financieel inzicht, sturing, data, rapportages, dashboards, financiële processen en ERP.",
-   "areaServed": "NL",
-   "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Projecten en Grip-scan", "itemListElement": [
-     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Financiële opdrachten op maat", "description": "Begrotingen, liquiditeitsprognoses, rapportages, dashboards, financiële processen, ERP-inrichting, voorbereiding op gesprekken met financiers en maandelijkse inzet als Fractional CFO."}},
-     {"@type": "Offer", "price": "499.00", "priceCurrency": "EUR", "itemOffered": {"@type": "Service", "name": "Grip-scan", "url": "https://ceesdecontroller.nl/grip-scan.html", "description": "Korte vragenlijst, gesprek van 90 minuten online of op locatie in overleg, één A4 met drie verbeterpunten en een nabespreking van 30 minuten."}}]}}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://ceesdecontroller.nl/diensten.html#interim-finance-service",
+      "url": "https://ceesdecontroller.nl/diensten.html#interim-finance",
+      "name": "Interim finance",
+      "description": "Tijdelijke financiële verantwoordelijkheid, extra capaciteit en versterking op het gebied van financial control en business control.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Nederland"
+      },
+      "provider": {
+        "@id": "https://ceesdecontroller.nl/#organization"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ceesdecontroller.nl/diensten.html#per-maand-service",
+      "url": "https://ceesdecontroller.nl/diensten.html#per-maand",
+      "name": "Fractional CFO",
+      "description": "Structurele financiële ondersteuning bij planning, liquiditeit, groei en financiering.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Nederland"
+      },
+      "provider": {
+        "@id": "https://ceesdecontroller.nl/#organization"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ceesdecontroller.nl/diensten.html#projecten-service",
+      "url": "https://ceesdecontroller.nl/diensten.html#projecten",
+      "name": "Finance & Data projecten",
+      "description": "Power BI, managementrapportages, ERP-implementaties, procesoptimalisatie en automatisering.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Nederland"
+      },
+      "provider": {
+        "@id": "https://ceesdecontroller.nl/#organization"
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -40,18 +84,19 @@
   <nav class="nav" aria-label="Hoofdnavigatie">
     <div class="wrap">
       <a href="index.html" class="logo">Cees <i>de</i> Controller</a>
-      <ul><li><a href="diensten.html" aria-current="page">Projecten</a></li><li><a href="odoo.html">Odoo</a></li><li><a href="over-cees.html">Over</a></li><li><a href="blog/index.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul><li><a href="diensten.html" aria-current="page">Diensten</a></li><li><a href="odoo.html">Odoo</a></li><li><a href="over-cees.html">Over</a></li><li><a href="blog/index.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
       <a class="btn" href="https://calendly.com/cees-ceesdecontroller/30min" target="_blank" rel="noopener">Plan een kennismaking</a>
+      <span class="language-switch" role="group" aria-label="Taal"><span aria-current="true">NL</span><span aria-hidden="true">/</span><a href="en/services.html" lang="en" aria-label="English">EN</a></span>
       <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
     </div>
   </nav>
-  <div class="mobile-menu" id="mobile-menu"><a href="diensten.html">Projecten</a><a href="odoo.html">Odoo</a><a href="over-cees.html">Over</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a><a class="btn" href="https://calendly.com/cees-ceesdecontroller/30min" target="_blank" rel="noopener">Plan een kennismaking</a></div>
+  <div class="mobile-menu" id="mobile-menu"><a href="diensten.html">Diensten</a><a href="odoo.html">Odoo</a><a href="over-cees.html">Over</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a><a class="btn" href="https://calendly.com/cees-ceesdecontroller/30min" target="_blank" rel="noopener">Plan een kennismaking</a><span class="language-switch" role="group" aria-label="Taal"><span aria-current="true">NL</span><span aria-hidden="true">/</span><a href="en/services.html" lang="en" aria-label="English">EN</a></span></div>
   <main id="inhoud">
 
     <section class="page-head">
       <div class="wrap">
-        <h1>Financiële opdrachten <em>op maat</em></h1>
-        <p class="lead">Ik help mkb-bedrijven en scale-ups om beter te sturen. Denk aan een liquiditeitsprognose waarmee je ziet hoeveel geld je nodig hebt, of een maandrapportage die zichtbaar maakt waar je marge zit. We bespreken welk resultaat je nodig hebt en wat ervoor nodig is om dat te bereiken.</p>
+        <h1>Interim controller, Fractional CFO en <em>Finance &amp; Data-projecten</em></h1>
+        <p class="lead">Ik help mkb-bedrijven en scale-ups met tijdelijke financiële versterking, structurele financiële ondersteuning en concrete verbeteringen. We spreken per project, per maand of voor een afgesproken interimperiode af wat ik oppak, hoeveel inzet nodig is en wat de opdracht kost.</p>
       </div>
     </section>
 
@@ -60,27 +105,36 @@
         <h2>Wat ik <em>doe</em></h2>
         <div style="margin-top:2.5rem">
 
-        <div class="dienst" id="projecten">
+        <div class="dienst" id="interim-finance">
+          <h3>Interim finance</h3>
           <div>
-            <h2>Financiële projecten</h2>
-            <p>Ik werk projectmatig. Vooraf spreken we af welk resultaat je nodig hebt, wat ik oplever, binnen welke termijn en tegen welke kosten.</p>
-            <p id="per-maand">Wil je structurele ondersteuning bij je maandcijfers, prognoses of financiële beslissingen? Dan kan ik maandelijks als Fractional CFO met je meewerken. We spreken af wat ik oppak en wanneer we de inzet evalueren.</p>
-            <p style="margin-top:1.5rem"><a class="btn" href="https://calendly.com/cees-ceesdecontroller/30min" target="_blank" rel="noopener">Bespreek je project</a></p>
-            <p class="note">Gratis kennismaking van 30 minuten.</p>
-          </div>
-          <div>
-            <ul class="list">
-              <li>Vooruitzien hoeveel geld je nodig hebt met een begroting, liquiditeitsprognose of financieel model</li>
-              <li>Sneller zien waar je kunt bijsturen met maandrapportages en Power BI-dashboards</li>
-              <li>Eerder over betrouwbare maandcijfers beschikken door de maandafsluiting te verbeteren</li>
-              <li>Administratie en rapportages beter laten aansluiten met een financiële inrichting in Odoo of Exact</li>
-              <li>Een gesprek met je bank of investeerder onderbouwen met de juiste cijfers</li>
+            <p>Ik vul tijdelijk een controllerfunctie in of versterk je financiële team bij een vacature, uitval, groei of verandering.</p>
+            <ul class="list" style="margin:1rem 0">
+              <li><strong>Financial Controller.</strong> Maand- en jaarafsluiting, financiële rapportages en auditvoorbereiding.</li>
+              <li><strong>Business Controller.</strong> Budgetten, forecasts, marges en stuurinformatie voor het management.</li>
+              <li><strong>Verandering.</strong> Tijdelijke financiële verantwoordelijkheid bij een ERP-implementatie of bij het verbeteren van processen en rapportages.</li>
             </ul>
+            <p>Vanuit Utrecht werk ik vooral in de Randstad. Voor passende opdrachten werk ik ook daarbuiten. We stemmen de uren, looptijd, beschikbaarheid en het werken op locatie of op afstand per opdracht af.</p>
+            <p style="margin-top:1.25rem"><a class="link" href="contact.html?onderwerp=interim#contactformulier">Bespreek een interim-opdracht</a></p>
+          </div>
+        </div>
+        <div class="dienst" id="per-maand">
+          <h3>Fractional CFO</h3>
+          <div>
+            <p>Ik werk structureel met je mee aan financiële planning en beslissingen. Met begrotingen, liquiditeitsprognoses en scenario’s onderbouw ik samen met jou keuzes over groei, investeringen en financiering. We spreken af welke verantwoordelijkheid ik neem en hoe vaak we afstemmen.</p>
+            <p style="margin-top:1.25rem"><a class="link" href="contact.html?onderwerp=cfo#contactformulier">Bespreek Fractional CFO-inzet</a></p>
+          </div>
+        </div>
+        <div class="dienst" id="projecten">
+          <h3>Finance &amp; Data projecten</h3>
+          <div>
+            <p>Ik pak een concreet financieel of datavraagstuk op. Denk aan managementrapportages of Power BI-dashboards, financiële procesoptimalisatie, automatisering en de financiële kant van een ERP-implementatie. Vooraf spreken we af wat het project moet opleveren.</p>
+            <p style="margin-top:1.25rem"><a class="link" href="contact.html?onderwerp=project#contactformulier">Bespreek een Finance &amp; Data project</a></p>
           </div>
         </div>
         <div class="dienst" id="quickscan">
           <div>
-            <h2>Grip-scan</h2>
+            <h3>Grip-scan</h3>
             <p>Wil je eerst ontdekken waar je je financiële werkwijze het beste kunt verbeteren? Met de Grip-scan krijg je drie verbeterprioriteiten en een eerste stap per punt. Daarna kun je zelf verder of hulp vragen bij de uitvoering.</p>
             <p style="margin-top:1.5rem"><a class="btn btn-line" href="grip-scan.html">Bekijk de Grip-scan</a></p>
           </div>
@@ -119,12 +173,13 @@
         <h2>Goed om te weten</h2>
         <div class="faq">
           <details><summary>Hoe verschil je van een gewone boekhouder?</summary><div class="faq-body">Een boekhouder legt vast wat er gebeurd is. Ik kijk wat het betekent en wat je ermee moet doen. Ik werk met de cijfers van je boekhouder en vervang die niet. Door mijn achtergrond in audit bij PwC en KPMG zie ik snel waar het wringt, en weet ik wat een bank of investeerder wil zien.</div></details>
-          <details><summary>Kan ik direct een project bespreken?</summary><div class="faq-body">Ja. Tijdens een gratis kennismaking van 30 minuten bespreken we welk resultaat je nodig hebt. Wil je eerst bepalen wat prioriteit heeft, dan kun je ook zelfstandig starten met de <a href="grip-scan.html">Grip-scan</a>.</div></details>
+          <details><summary>Kun je tijdelijk ons financiële team versterken?</summary><div class="faq-body">Ja. Ik kan tijdelijk financiële verantwoordelijkheid nemen, extra capaciteit bieden of helpen het team te professionaliseren. De rol, bijvoorbeeld interim financial controller of interim business controller, stemmen we af op wat je nodig hebt.</div></details>
+          <details><summary>Kan ik direct een opdracht bespreken?</summary><div class="faq-body">Ja. Tijdens een gratis kennismaking van 30 minuten bespreken we welk resultaat je nodig hebt. Wil je eerst bepalen wat prioriteit heeft, dan kun je ook zelfstandig starten met de <a href="grip-scan.html">Grip-scan</a>.</div></details>
           <details><summary>Wat kost de Grip-scan?</summary><div class="faq-body">€ 499 excl. btw. Komt er uit de Grip-scan een project dat ik voor je uitvoer? Dan verreken ik de volledige € 499 excl. btw met de projectfactuur. <a href="grip-scan.html">Bekijk de Grip-scan</a>.</div></details>
           <details><summary>Kun je elke maand meekijken?</summary><div class="faq-body">Ja. Ik kan structureel als Fractional CFO met je meewerken, bijvoorbeeld aan maandrapportages, prognoses en financiële beslissingen. We spreken per opdracht af wat ik oppak, hoeveel uren ik per maand inzet en wanneer we evalueren.</div></details>
           <details><summary>Doe je ook de jaarrekening of de btw-aangifte?</summary><div class="faq-body">Nee. Dat blijft bij je boekhouder of accountant. Ik stem wel met ze af, zodat alle cijfers op elkaar aansluiten. Een accountantsverklaring geef ik niet.</div></details>
-          <details><summary>Wat kost een project?</summary><div class="faq-body">De kosten hangen af van wat je nodig hebt. Vooraf spreken we de oplevering, looptijd en kosten af. Daarbij kunnen we uren afspreken voor het hele project of per maand binnen de opdracht.</div></details>
-          <details><summary>Moet ik een lang contract tekenen?</summary><div class="faq-body">Voor een project spreken we het begin, het eind en de oplevering af. Bij structurele maandelijkse inzet spreken we af hoe lang de opdracht loopt en wanneer we de samenwerking evalueren.</div></details>
+          <details><summary>Hoe worden de kosten bepaald?</summary><div class="faq-body">Dat hangt af van de verantwoordelijkheid, inzet en looptijd. We spreken de kosten vooraf af. Voor de zelfstandige Grip-scan geldt € 499 excl. btw.</div></details>
+          <details><summary>Hoe lang duurt een opdracht?</summary><div class="faq-body">Dat spreken we vooraf af. Ik werk per project, per maand of voor een afgesproken interimperiode. Bij langere opdrachten leggen we vast wanneer we evalueren.</div></details>
           <details><summary>Wat doet een Fractional CFO?</summary><div class="faq-body">Ik help je vooruit te kijken en financiële keuzes te maken, bijvoorbeeld over je cashflow, marges of investeringen. Ik werk ook aan de cijfers en systemen die je daarvoor nodig hebt. In <a href="blog/controller-vs-boekhouder.html">dit artikel</a> lees je hoe dat werk aansluit op dat van een boekhouder, accountant en controller.</div></details>
           <details><summary>Wat gebeurt er met mijn financiële gegevens?</summary><div class="faq-body">Ik werk in de pakketten die jij al gebruikt, zoals Odoo, Exact Online, Moneybird of Yuki. Ik krijg toegang via jouw eigen omgeving. Geheimhouding staat in het contract. Ik gebruik je gegevens nergens anders voor.</div></details>
         </div>
@@ -134,12 +189,12 @@
     <section class="closer">
       <div class="wrap">
         <h2>Waar wil je <em>beginnen?</em></h2>
-        <p class="soft" style="margin-top:1.25rem;max-width:44ch">Bespreek je project in een gratis kennismaking van 30 minuten. Wil je eerst weten wat prioriteit heeft? Bekijk de Grip-scan.</p>
+        <p class="soft" style="margin-top:1.25rem;max-width:44ch">Bespreek je opdracht in een gratis kennismaking van 30 minuten. Wil je eerst weten wat prioriteit heeft? Bekijk de Grip-scan.</p>
         <div class="actions">
-          <a class="btn" href="https://calendly.com/cees-ceesdecontroller/30min" target="_blank" rel="noopener">Bespreek je project</a>
+          <a class="btn" href="https://calendly.com/cees-ceesdecontroller/30min" target="_blank" rel="noopener">Bespreek je opdracht</a>
           <a class="btn btn-line" href="grip-scan.html">Bekijk de Grip-scan</a>
         </div>
-        <p style="margin-top:1.5rem"><a class="link" href="contact.html?onderwerp=project#contactformulier">Stuur een bericht over je project</a></p>
+        <p style="margin-top:1.5rem"><a class="link" href="contact.html#contactformulier">Stuur een bericht over je opdracht</a></p>
       </div>
     </section>
   </main>
@@ -147,12 +202,12 @@
     <div class="wrap">
       <div>
         <div class="name">Cees de Controller</div>
-        <p>Fractional CFO voor mkb en scale-ups</p>
+        <p>Fractional CFO | Finance &amp; Data insights voor MKB en scale-ups</p>
         <p style="margin-top:0.75rem">Heuveloord 25 J, 3523 CK Utrecht<br />
           <a href="mailto:cees@ceesdecontroller.nl">cees@ceesdecontroller.nl</a> · <a href="tel:+31640582472">06 40 58 24 72</a></p>
       </div>
       <ul>
-        <li><a href="diensten.html">Projecten</a></li>
+        <li><a href="diensten.html">Diensten</a></li>
         <li><a href="grip-scan.html">Grip-scan</a></li>
         <li><a href="odoo.html">Odoo</a></li>
         <li><a href="blog/index.html">Blog</a></li>
@@ -166,13 +221,6 @@
       </ul>
     </div>
   </footer>
-  <script>
-  (function () {
-    var b = document.getElementById('hamburger'), m = document.getElementById('mobile-menu');
-    if (b && m) b.addEventListener('click', function () {
-      var o = m.classList.toggle('open'); b.setAttribute('aria-expanded', String(o));
-    });
-  })();
-  </script>
+  <script src="assets/menu.js" defer></script>
 </body>
 </html>

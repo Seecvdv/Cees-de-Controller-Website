@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ceesdecontroller.nl/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceesdecontroller.nl/" />
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/diensten.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/diensten.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/services.html" />
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/odoo.html</loc>
+    <lastmod>2026-11-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/odoo.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/odoo.html" />
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/odoo-vs-exact-online.html</loc>
+    <lastmod>2026-08-26</lastmod>
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/over-cees.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/over-cees.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/about.html" />
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/contact.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/contact.html" />
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/blog/</loc>
+    <lastmod>2026-07-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/blog/odoo-implementatie-procesoptimalisatie.html</loc>
+    <lastmod>2026-07-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/blog/ai-rapportages-datawarehouse.html</loc>
+    <lastmod>2026-07-29</lastmod>
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/blog/controller-bij-odoo-implementatie.html</loc>
+    <lastmod>2026-11-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/blog/cashflow-runway-zelf-berekenen.html</loc>
+    <lastmod>2026-06-04</lastmod>
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/blog/claude-als-financieel-analist.html</loc>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/blog/drie-signalen.html</loc>
+    <lastmod>2026-05-21</lastmod>
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/blog/controller-vs-boekhouder.html</loc>
+    <lastmod>2026-11-23</lastmod>
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/blog/controle-op-je-boekhouding.html</loc>
+    <lastmod>2026-05-27</lastmod>
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/blog/wanneer-fractioneel-controller-zonde-van-het-geld.html</loc>
+    <lastmod>2026-05-27</lastmod>
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/blog/controller-aangenomen-data-chaos.html</loc>
+    <lastmod>2026-05-28</lastmod>
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/privacy-statement.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/privacy-statement.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/privacy-policy.html" />
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/algemene-voorwaarden.html</loc>
+    <lastmod>2026-05-21</lastmod>
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/grip-scan.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/grip-scan.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/grip-scan.html" />
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/en/</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceesdecontroller.nl/" />
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/en/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/diensten.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/services.html" />
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/en/grip-scan.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/grip-scan.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/grip-scan.html" />
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/en/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/over-cees.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/about.html" />
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/en/odoo.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/odoo.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/odoo.html" />
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/en/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/contact.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/contact.html" />
+  </url>
+  <url>
+    <loc>https://ceesdecontroller.nl/en/privacy-policy.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/privacy-statement.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/privacy-policy.html" />
+  </url>
+</urlset>
