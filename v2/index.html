@@ -74,7 +74,7 @@
             <p class="hero-sub">Ik help je zien hoe je bedrijf ervoor staat, wat je de komende maanden kunt verwachten en waar je kunt bijsturen. Daarvoor maak ik begrotingen en prognoses, bouw ik rapportages en dashboards en verbeter ik financiële processen en systemen.</p>
             <div class="actions">
               <a class="btn" href="https://calendly.com/cees-ceesdecontroller/30min" target="_blank" rel="noopener">Bespreek je project</a>
-              <a class="btn btn-line" href="quickscan.html">Bekijk de Grip-scan</a>
+              <a class="btn btn-line" href="grip-scan.html">Bekijk de Grip-scan</a>
             </div>
             <p class="note">Een project bespreken begint met een gratis kennismaking van 30 minuten.</p>
           </div>
@@ -90,7 +90,7 @@
         <h2>Waar ik je mee <em>help</em></h2>
         <div class="rows" style="margin-top:3rem">
           <a class="row" href="diensten.html#projecten"><h3>Financiële opdrachten op maat</h3><p>Denk aan een liquiditeitsprognose, een dashboard in Power BI, betere maandrapportages of de financiële inrichting van Odoo of Exact.</p></a>
-          <a class="row" href="quickscan.html"><h3>Grip-scan</h3><p>Wil je weten waar je het beste kunt beginnen? Je krijgt de drie belangrijkste verbeterpunten op één A4.</p><span class="price">€ 499 excl. btw</span></a>
+          <a class="row" href="grip-scan.html"><h3>Grip-scan</h3><p>Wil je weten waar je het beste kunt beginnen? Je krijgt de drie belangrijkste verbeterpunten op één A4.</p><span class="price">€ 499 excl. btw</span></a>
         </div>
         <p class="soft" style="margin-top:2rem;max-width:62ch">We spreken vooraf af welk resultaat je nodig hebt, wat ik oplever en wanneer. Wil je structureel beter kunnen sturen op je cijfers? Dan kan ik ook maandelijks als Fractional CFO met je meewerken.</p>
       </div>
@@ -197,7 +197,8 @@
           <h2>Eerst zelf <em>checken?</em></h2>
           <p class="soft" style="margin-top:1rem;max-width:44ch">Zeven signalen dat je financiële functie je bedrijf remt. Vul je e-mailadres in, dan stuur ik je de checklist.</p>
         </div>
-        <form data-web3 novalidate>
+        <noscript><p>Vraag de checklist aan via <a href="mailto:cees@ceesdecontroller.nl">cees@ceesdecontroller.nl</a>.</p></noscript>
+        <form data-web3 method="post" hidden>
           <input type="hidden" name="subject" value="Lead-magnet aanvraag: checklist" />
           <input type="hidden" name="from_name" value="Cees de Controller website" />
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr" />
@@ -207,8 +208,8 @@
             <button type="submit" class="btn">Stuur mij de checklist</button>
           </div>
           <p class="form-note">Door te versturen ga je akkoord met de <a href="privacy-statement.html">privacyverklaring</a>.</p>
-          <div class="form-success">Bedankt. Ik stuur je de checklist persoonlijk per mail.</div>
-          <div class="form-error">Versturen lukte niet. Probeer het opnieuw of mail naar <a href="mailto:cees@ceesdecontroller.nl">cees@ceesdecontroller.nl</a>.</div>
+          <div class="form-success" role="status" tabindex="-1">Bedankt. Ik stuur je de checklist persoonlijk per mail.</div>
+          <div class="form-error" role="alert" tabindex="-1">Versturen lukte niet. Probeer het opnieuw of mail naar <a href="mailto:cees@ceesdecontroller.nl">cees@ceesdecontroller.nl</a>.</div>
         </form>
       </div>
     </section>
@@ -218,7 +219,7 @@
         <h2>Waar wil je <em>beginnen?</em></h2>
         <div class="actions">
           <a class="btn" href="https://calendly.com/cees-ceesdecontroller/30min" target="_blank" rel="noopener">Bespreek je project</a>
-          <a class="btn btn-line" href="quickscan.html">Bekijk de Grip-scan</a>
+          <a class="btn btn-line" href="grip-scan.html">Bekijk de Grip-scan</a>
         </div>
         <p class="note">Een project bespreken begint met een gratis kennismaking van 30 minuten.</p>
       </div>
@@ -234,7 +235,7 @@
       </div>
       <ul>
         <li><a href="diensten.html">Projecten</a></li>
-        <li><a href="quickscan.html">Grip-scan</a></li>
+        <li><a href="grip-scan.html">Grip-scan</a></li>
         <li><a href="odoo.html">Odoo</a></li>
         <li><a href="blog/index.html">Blog</a></li>
         <li><a href="https://www.linkedin.com/in/cees-van-de-vendel-1344b727/" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -255,31 +256,6 @@
     });
   })();
   </script>
-  <script>
-  (function () {
-    var KEY = '89f23d9c-5876-42b4-8733-d118645155c8';
-    var URL = 'https://api.web3forms.com/submit';
-    document.querySelectorAll('form[data-web3]').forEach(function (form) {
-      var ok = form.querySelector('.form-success'), err = form.querySelector('.form-error');
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (!form.checkValidity()) { form.reportValidity(); return; }
-        err.classList.remove('show');
-        var btn = form.querySelector('button[type="submit"]'), label = btn.textContent;
-        btn.disabled = true; btn.textContent = 'Versturen…';
-        var data = new FormData(form);
-        if (!data.get('access_key')) data.append('access_key', KEY);
-        fetch(URL, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
-          .then(function (r) { return r.json(); })
-          .then(function (j) {
-            if (!j.success) throw new Error(j.message || 'Fout');
-            Array.prototype.forEach.call(form.children, function (c) { if (c !== ok) c.style.display = 'none'; });
-            ok.classList.add('show');
-          })
-          .catch(function () { err.classList.add('show'); btn.disabled = false; btn.textContent = label; });
-      });
-    });
-  })();
-  </script>
+  <script src="assets/forms.js" defer></script>
 </body>
 </html>
