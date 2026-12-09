@@ -26,12 +26,15 @@ Alleen `404.html` gebruikt absolute paden (`/assets/...`). Die ziet er pas goed 
 6. `og-image.png` is nog de donkere versie. Maak een nieuwe in de lichte stijl.
 7. `proef-homepage.html` in de hoofdmap kan weg.
 
-## Nog te checken of aan te vullen
+## Positionering en aanbod
 
-- Twee keuzes: een financiële opdracht of de Grip-scan. Maandelijkse inzet kan binnen een opdracht worden afgesproken.
+- Cees de Controller helpt mkb-bedrijven en scale-ups in Nederland als Fractional CFO, vanuit Utrecht.
+- Projecten voor financieel inzicht, sturing, data, rapportages, dashboards, financiële processen en ERP staan voorop. Maandelijkse inzet kan binnen een opdracht worden afgesproken.
 - Grip-scan: € 499 excl. btw, 90 minuten op locatie, één A4 en 30 minuten nabespreking. Komt er uit de scan een project dat ik voor je uitvoer? Dan trek ik de volledige € 499 af van de projectfactuur. Intern tijdsbudget: streef naar vier uur inclusief reistijd, maximaal vijf uur.
-- **Naam quickscan.** De werktitel is "Grip-scan". Andere naam? Zoek in de hele v2-map op `Grip-scan` en vervang overal (ook in title, meta, JSON-LD en de footer van alle pagina's). De bestandsnaam `quickscan.html` en de link `contact.html?onderwerp=quickscan` blijven hetzelfde.
-- **PDF van de checklist** (`assets/checklist-7-signalen.pdf`) is nog de oude tekst. Maak hem opnieuw vanuit `lead-magnet/checklist.html`.
+- De Grip-scan staat op `quickscan.html`. Het aanvraagformulier opent via `contact.html?onderwerp=quickscan`.
+- De checklist-pdf (`assets/checklist-7-signalen.pdf`) is afgeleid van `lead-magnet/checklist.html`. Werk de pdf bij als de HTML-checklist wijzigt.
+
+## Nog te checken of aan te vullen
 - **Odoo Accounting Partner** staat op home, odoo en over. Klopt dat nog?
 - **"Ik reageer binnen één werkdag"** staat op de contactpagina. Haal het weg als je dat niet wilt beloven.
 - **Voorbeelden in blogs** (zoals €40.000, €75 naar €95 per uur, €100.000 omzet in "Drie signalen"). Zijn dit echte klantsituaties? Zo niet, weghalen of vervangen.
