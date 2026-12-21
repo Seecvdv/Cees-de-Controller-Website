@@ -237,7 +237,8 @@
     const sameTab = event.type === 'click' && event.button === 0 &&
       !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey &&
       (!link.target || link.target === '_self') && !link.hasAttribute('download');
-    if (sameTab && target.pathname !== location.pathname && preference?.expires > Date.now()) {
+    const opensNewDocument = target.pathname !== location.pathname || target.search !== location.search;
+    if (sameTab && opensNewDocument && preference?.expires > Date.now()) {
       const destinationPath = {
         '/quickscan.html': '/grip-scan.html',
         '/contact/': '/contact.html',
