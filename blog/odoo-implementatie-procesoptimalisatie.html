@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- v2 staat nog niet live: noindex weghalen bij livegang (zie v2/README.md) -->
-  <title>Processen opruimen tijdens je Odoo-implementatie</title>
-  <meta content="Retouren verkeerd verwerkt, te brede rechten, overbodige intercompany-stromen: dit komt tijdens een Odoo-implementatie boven water. Zo pak je het aan." name="description"/>
+  <title>Odoo-procesoptimalisatie: retouren, rechten en intercompany</title>
+  <meta content="Verbeter je processen bij de invoering van Odoo: retouren en creditnota’s, gebruikersrechten, functiescheiding en intercompany-stromen vanuit finance." name="description"/>
   <link href="https://ceesdecontroller.nl/blog/odoo-implementatie-procesoptimalisatie.html" rel="canonical"/>
-  <meta content="Processen opruimen tijdens je Odoo-implementatie" property="og:title"/>
-  <meta content="Retouren verkeerd verwerkt, te brede rechten, overbodige intercompany-stromen: dit komt tijdens een Odoo-implementatie boven water. Zo pak je het aan." property="og:description"/>
+  <meta content="Odoo-procesoptimalisatie: retouren, rechten en intercompany" property="og:title"/>
+  <meta content="Verbeter je processen bij de invoering van Odoo: retouren en creditnota’s, gebruikersrechten, functiescheiding en intercompany-stromen vanuit finance." property="og:description"/>
   <meta content="https://ceesdecontroller.nl/blog/odoo-implementatie-procesoptimalisatie.html" property="og:url"/>
   <meta content="article" property="og:type"/>
   <meta content="https://ceesdecontroller.nl/assets/og-image.png" property="og:image"/>
@@ -25,6 +25,34 @@
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../assets/site.css" />
   <meta property="og:locale" content="nl_NL" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://ceesdecontroller.nl/blog/odoo-implementatie-procesoptimalisatie.html#article",
+  "headline": "Processen opruimen tijdens je Odoo-implementatie",
+  "description": "Verbeter je processen bij de invoering van Odoo: retouren en creditnota’s, gebruikersrechten, functiescheiding en intercompany-stromen vanuit finance.",
+  "image": "https://ceesdecontroller.nl/assets/og-image.png",
+  "author": {
+    "@type": "Person",
+    "@id": "https://ceesdecontroller.nl/#cees",
+    "name": "Cees van de Vendel",
+    "url": "https://ceesdecontroller.nl/over-cees.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://ceesdecontroller.nl/#organization",
+    "name": "Cees de Controller B.V.",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ceesdecontroller.nl/assets/icon-512.png"
+    }
+  },
+  "mainEntityOfPage": "https://ceesdecontroller.nl/blog/odoo-implementatie-procesoptimalisatie.html",
+  "inLanguage": "nl",
+  "dateModified": "2026-12-21"
+}
+  </script>
 </head>
 <body>
   <a class="sr" href="#inhoud">Naar de inhoud</a>
@@ -46,6 +74,7 @@
 <a class="back-link" href="../blog/index.html">Terug naar de blog</a>
 <span class="meta-cat">Odoo &amp; ERP · 7 min lezen</span>
 <h1>Processen opruimen tijdens je Odoo-implementatie</h1>
+<p class="meta-cat">Door <a href="../over-cees.html">Cees van de Vendel</a>, Fractional CFO · Bijgewerkt op <time datetime="2026-12-21">21 december 2026</time></p>
 <p class="intro">De meeste bedrijven behandelen een Odoo-implementatie als een technisch project: het oude systeem eruit, Odoo erin, data overzetten. Wie er middenin zit, ontdekt iets anders. De grootste vraagstukken zijn zelden technisch.</p>
 <p>Ze gaan over processen die al jaren op een bepaalde manier lopen, zonder dat iemand zich ooit afvroeg of dat eigenlijk klopt.</p>
 <h2 id="boven-water">Wat er boven water komt</h2>
@@ -54,7 +83,7 @@
 <div class="callout">Een voorbeeld uit de praktijk: bij een implementatie kwam naar boven dat retouren al jaren op twee verschillende manieren werden verwerkt, afhankelijk van wie de melding binnenkreeg. Het voorraadverschil dat daaruit ontstond, liep na verloop van tijd op tot zo'n €30.000 aan voorraad die nergens meer aantoonbaar op terug te voeren was, pas bij het opnieuw inrichten van het proces werd zichtbaar hoe dat kon ontstaan.</div>
 <p><strong>Gebruikersrechten die veel te breed waren.</strong> In veel oudere systemen krijgt iedereen op den duur toegang tot bijna alles, niet omdat dat nodig is, maar omdat het makkelijker is dan steeds rechten aan te passen. Het gevolg: mensen kunnen boekingen goedkeuren die ze eigenlijk niet zouden mogen goedkeuren, of voorraad aanpassen zonder dat daar een tweede blik op zit. Dat is geen wantrouwen richting die mensen, het is gewoon slecht voor de controle, en voor je accountant een reden om vragen te stellen.</p>
 <p><strong>Een inrichting die niet optimaal was.</strong> Denk aan onnodig veel intercompany-transacties: leveringen en verplaatsingen tussen entiteiten die er historisch ingeslopen zijn, zonder dat iemand nog weet waarom het zo moet. Elke intercompany-stroom betekent extra boekingen, extra afstemming, en extra kans op fouten, terwijl een deel ervan bij nader inzien overbodig blijkt.</p>
-<h2 id="waarom">Waarom dit altijd gebeurt</h2>
+<h2 id="waarom">Waarom processen in de loop van de tijd veranderen</h2>
 <p>Dit is geen teken van een slecht geleid bedrijf. Het is een normaal gevolg van groei. Processen ontstaan ad hoc, iemand vindt een werkbare oplossing voor een probleem van dat moment, en die oplossing wordt de vaste manier van werken. Niemand krijgt ooit de opdracht om het geheel opnieuw te bekijken, daar is simpelweg geen natuurlijk moment voor.</p>
 <p>Een implementatie is dat moment wél. Je kunt niet "even snel" het oude proces overzetten, want het nieuwe systeem werkt anders. Dat dwingt je te kijken naar wat een proces eigenlijk moet doen, in plaats van hoe het toevallig gegroeid is.</p>
 <h2 id="kans">De kans die er ligt</h2>
@@ -73,7 +102,7 @@
 <p>Dit soort veranderingen raken mensen persoonlijk. Iemand die jaren op zijn eigen manier retouren verwerkte, ervaart een strakker proces al snel als kritiek op zijn werk. Iemand die gewend was overal bij te kunnen, ervaart minder rechten als wantrouwen, ook als het puur om controle gaat.</p>
 <p>Dat is de kern van change management bij een implementatie: niet alleen het nieuwe proces neerzetten, maar uitleggen waarom het anders wordt, en mensen de ruimte geven om te wennen. Een implementatie die alleen op de techniek let en dit negeert, loopt vast op weerstand, ook als het systeem zelf perfect werkt.</p>
 <h2 id="hulp">Waar ik in beeld kom</h2>
-<p>Ik bouw Odoo niet. Dat doet de implementatiepartner. Waar ik in beeld kom: samen met de organisatie in kaart brengen welke processen echt kloppen en welke workarounds zijn geworden. Welke rechten bij welke functie horen. En welke intercompany-stromen juridisch en fiscaal nodig zijn, versus historisch gegroeid. Dat sluit aan bij wat ik <a href="../odoo.html">breder doe rond financiële grip op Odoo</a>, vóór, tijdens en na de implementatie.</p>
+<p>Ik bouw Odoo niet. Dat doet de implementatiepartner. Waar ik in beeld kom: samen met de organisatie in kaart brengen welke processen echt kloppen en welke workarounds zijn geworden. Welke rechten bij welke functie horen. En welke intercompany-stromen juridisch en fiscaal nodig zijn, versus historisch gegroeid. Dat sluit aan bij mijn <a href="../odoo.html">onafhankelijke financiële begeleiding bij Odoo</a>, vóór, tijdens en na de implementatie. Wil je ook de hele overstap voorbereiden? Gebruik mijn <a href="controller-bij-odoo-implementatie.html#checklist">financiële checklist voor de Odoo-implementatie</a>.</p>
 <p>Dat is finance- en controlwerk, niet iets dat een technische partner er even bij doet. Als je dit overslaat, moet het na de implementatie alsnog gebeuren, maar dan met een systeem dat de oude rommel al heeft vastgelegd.</p>
 <h2 id="kortom">Kortom</h2>
 <p>Een Odoo-implementatie voelt als een IT-project, maar het echte werk zit in de processen erachter. Retouren die verkeerd liepen, rechten die te breed waren, stromen die niemand meer kon verklaren, dat komt tijdens een implementatie vanzelf boven water. De vraag is niet óf je dat tegenkomt, maar of je het gebruikt om te versimpelen, of dat je het één-op-één overzet naar het nieuwe systeem.</p>
@@ -88,7 +117,7 @@
 <h2>In dit artikel</h2>
 <ul class="toc">
 <li><a href="#boven-water">Wat er boven water komt</a></li>
-<li><a href="#waarom">Waarom dit altijd gebeurt</a></li>
+<li><a href="#waarom">Waarom processen veranderen</a></li>
 <li><a href="#kans">De kans die er ligt</a></li>
 <li><a href="#changemanagement">Waarom dit meer is dan techniek</a></li>
 <li><a href="#hulp">Waar ik in beeld kom</a></li>
@@ -97,8 +126,8 @@
 </div>
 <div class="side-card">
 <h2>Meer lezen</h2>
-<p>Controller bij een Odoo-implementatie: waar het vaak misgaat.</p>
-<a class="link" href="controller-bij-odoo-implementatie.html">Lees verder</a>
+<p>Odoo implementeren: het stappenplan vanuit finance.</p>
+<a class="link" href="controller-bij-odoo-implementatie.html">Lees het stappenplan</a>
 </div>
 <div class="side-card">
 <h2>Meer lezen</h2>
