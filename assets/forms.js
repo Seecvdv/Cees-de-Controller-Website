@@ -2,6 +2,17 @@
   const accessKey = '89f23d9c-5876-42b4-8733-d118645155c8';
   const endpoint = 'https://api.web3forms.com/submit';
 
+  const searchParams = new URLSearchParams(location.search);
+  const fromClaudeArticle = searchParams.get('bron') === 'claude-artikel';
+
+  if (fromClaudeArticle) {
+    document.querySelectorAll('[data-grip-scan-aanvraag]').forEach((link) => {
+      const url = new URL(link.href);
+      url.searchParams.set('bron', 'claude-artikel');
+      link.href = url.href;
+    });
+  }
+
   document.querySelectorAll('form[data-web3]').forEach((form) => {
     const success = form.querySelector('.form-success');
     const error = form.querySelector('.form-error');
@@ -19,7 +30,7 @@
       const language = form.elements.namedItem('language').value;
       const topicParameter = language === 'en' ? 'topic' : 'onderwerp';
       const otherParameter = language === 'en' ? 'onderwerp' : 'topic';
-      const requestedTopic = new URLSearchParams(location.search).get(topicParameter);
+      const requestedTopic = searchParams.get(topicParameter);
       const switches = [...document.querySelectorAll('.language-switch a')].map((link) => ({
         link,
         destination: new URL(link.href),
@@ -33,6 +44,9 @@
         const option = topic.selectedOptions[0];
         heading.textContent = option.dataset.heading || defaultHeading;
         subject.value = '[' + language.toUpperCase() + '][' + option.value + '] ' + option.textContent.trim();
+        const isAttributedScan = fromClaudeArticle && option.value === 'quickscan';
+        if (isAttributedScan) subject.value += ' [bron: claude-artikel]';
+
         help.hidden = option.value !== 'quickscan';
         const descriptions = [messageDescription, help.hidden ? null : help.id].filter(Boolean);
         if (descriptions.length === 0) {
@@ -44,6 +58,7 @@
           const url = new URL(destination);
           if (option.value !== 'intro' || location.hash === '#' + heading.id) {
             url.searchParams.set(otherParameter, option.value);
+            if (fromClaudeArticle) url.searchParams.set('bron', 'claude-artikel');
             url.hash = language === 'en' ? 'contactformulier' : 'contact-form';
           }
           link.href = url.href;
