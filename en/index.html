@@ -46,6 +46,7 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="/assets/analytics.css">
 </head>
 <body>
   <a class="sr" href="#content">Skip to content</a>
@@ -110,7 +111,7 @@
       <div><h2>Prefer to <em>check first?</em></h2><p class="soft" style="margin-top:1rem;max-width:44ch">Seven signs your finance function is holding your business back. Leave your email address and I’ll send you the checklist.</p></div>
       <div>
         <noscript><p>Request the checklist by emailing <a href="mailto:cees@ceesdecontroller.nl">cees@ceesdecontroller.nl</a>.</p></noscript>
-        <form data-web3 data-sending="Sending…" method="post" hidden>
+        <form data-web3 data-analytics-form="checklist" data-sending="Sending…" method="post" hidden>
           <input type="hidden" name="language" value="en" />
           <input type="hidden" name="subject" value="[EN] Finance checklist request" />
           <input type="hidden" name="from_name" value="Cees de Controller website" />
@@ -150,5 +151,6 @@
   </footer>
   <script src="../assets/menu.js" defer></script>
   <script src="../assets/forms.js" defer></script>
+  <script src="/assets/analytics.js" defer></script>
 </body>
 </html>

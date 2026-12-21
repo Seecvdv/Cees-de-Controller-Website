@@ -49,6 +49,7 @@
   <link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/contact.html" />
   <meta property="og:locale" content="nl_NL" />
   <meta property="og:locale:alternate" content="en_GB" />
+  <link rel="stylesheet" href="/assets/analytics.css">
 </head>
 <body>
   <a class="sr" href="#inhoud">Naar de inhoud</a>
@@ -95,7 +96,7 @@
         <div>
           <h2 id="contactformulier" data-contact-heading style="font-size:2rem;scroll-margin-top:6rem">Stuur een bericht</h2>
           <noscript><p>Mail naar <a href="mailto:cees@ceesdecontroller.nl">cees@ceesdecontroller.nl</a> om je bericht te sturen.</p></noscript>
-          <form data-web3 method="post" hidden style="margin-top:1.5rem">
+          <form data-web3 data-analytics-form="contact" method="post" hidden style="margin-top:1.5rem">
             <input type="hidden" name="language" value="nl" />
             <div class="field"><label for="naam">Naam *</label><input id="naam" name="naam" type="text" required autocomplete="name" /></div>
             <div class="field"><label for="email">E-mailadres *</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
@@ -152,5 +153,6 @@
   </footer>
   <script src="assets/menu.js" defer></script>
   <script src="assets/forms.js" defer></script>
+  <script src="/assets/analytics.js" defer></script>
 </body>
 </html>

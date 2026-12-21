@@ -84,6 +84,7 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="/assets/analytics.css">
 </head>
 <body>
   <a class="sr" href="#inhoud">Naar de inhoud</a>
@@ -241,7 +242,7 @@
           <p class="soft" style="margin-top:1rem;max-width:44ch">Zeven signalen dat je financiële functie je bedrijf remt. Vul je e-mailadres in, dan stuur ik je de checklist.</p>
         </div>
         <noscript><p>Vraag de checklist aan via <a href="mailto:cees@ceesdecontroller.nl">cees@ceesdecontroller.nl</a>.</p></noscript>
-        <form data-web3 method="post" hidden>
+        <form data-web3 data-analytics-form="checklist" method="post" hidden>
           <input type="hidden" name="language" value="nl" />
           <input type="hidden" name="subject" value="[NL] Lead-magnet aanvraag: checklist" />
           <input type="hidden" name="from_name" value="Cees de Controller website" />
@@ -294,5 +295,6 @@
   </footer>
   <script src="assets/menu.js" defer></script>
   <script src="assets/forms.js" defer></script>
+  <script src="/assets/analytics.js" defer></script>
 </body>
 </html>
