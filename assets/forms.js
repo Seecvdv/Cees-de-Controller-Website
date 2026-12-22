@@ -96,6 +96,9 @@
         }
         success.classList.add('show');
         success.focus();
+      document.dispatchEvent(new CustomEvent('site:form-accepted', {
+        detail: { kind: form.dataset.analyticsForm, topic: topic ? data.get(topic.name) : null },
+      }));
       } catch {
         error.classList.add('show');
         button.disabled = false;

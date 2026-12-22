@@ -36,6 +36,7 @@
     "about": { "@id": "https://ceesdecontroller.nl/#organization" }
   }
   </script>
+  <link rel="stylesheet" href="/assets/analytics.css">
 </head>
 <body>
   <a class="sr" href="#content">Skip to content</a>
@@ -66,7 +67,7 @@
       <div>
         <h2 id="contact-form" data-contact-heading style="font-size:2rem;scroll-margin-top:6rem">Send a message</h2>
         <noscript><p>Send your message to <a href="mailto:cees@ceesdecontroller.nl">cees@ceesdecontroller.nl</a>.</p></noscript>
-        <form data-web3 data-sending="Sending…" method="post" hidden style="margin-top:1.5rem">
+        <form data-web3 data-analytics-form="contact" data-sending="Sending…" method="post" hidden style="margin-top:1.5rem">
           <input type="hidden" name="language" value="en" />
           <div class="field"><label for="name">Name *</label><input id="name" name="naam" type="text" required autocomplete="name" /></div>
           <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
@@ -119,5 +120,6 @@
   </footer>
   <script src="../assets/menu.js" defer></script>
   <script src="../assets/forms.js" defer></script>
+  <script src="/assets/analytics.js" defer></script>
 </body>
 </html>
