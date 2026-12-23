@@ -3,7 +3,7 @@ const path = require('node:path');
 const { stat } = require('node:fs/promises');
 const { chromium } = require('playwright-core');
 
-const root = path.resolve(__dirname, '..');
+const root = path.resolve(process.env.ANALYTICS_SITE_ROOT || path.join(__dirname, '../_site'));
 const origin = 'https://ceesdecontroller.nl';
 const preview = 'https://preview.example.test';
 const realTag = process.argv.includes('--real-tag');
@@ -68,8 +68,15 @@ async function site(browser, options) {
   const accept = choice => page.locator(`[data-choice="${choice}"]`).click();
   const settings = () => page.locator('.analytics-settings').click();
   const cookieNames = async () => (await context.cookies(origin)).map(cookie => cookie.name);
-  const networkEvents = name => requests.filter(({ url, body, script }) => !script &&
-    [new URL(url).search.slice(1), ...body.split('\n')].some(data => new URLSearchParams(data).get('en') === name));
+  const networkEvents = name => requests.flatMap(({ url, body, script }) => {
+    const requestUrl = new URL(url);
+    if (script || requestUrl.pathname !== '/g/collect') return [];
+    return (body ? body.split('\n') : ['']).map(line => {
+      const event = new URLSearchParams(requestUrl.search);
+      for (const [key, value] of new URLSearchParams(line)) event.set(key, value);
+      return event;
+    }).filter(event => event.get('en') === name);
+  });
   const fillContact = async () => {
     await page.locator('[name="naam"]').fill('Private-marker');
     await page.locator('[name="email"]').fill('private-marker@example.test');
@@ -83,7 +90,82 @@ async function site(browser, options) {
   return { context, page, requests, posts, replies, commands, events, update, accept, settings, cookieNames, networkEvents, fillContact, submit, close };
 }
 
+async function attribution(browser) {
+  const campaign = 'qa_attributie_20261223';
+  const cases = [
+    { path: '/', source: 'https://www.linkedin.com/feed/?private-marker#entry', referrer: 'https://www.linkedin.com/' },
+    { path: '/', source: 'https://partner.example.test/review?private-marker#entry', referrer: 'https://partner.example.test/' },
+    { path: '/', source: 'https://www.google.nl/search?q=private-marker', referrer: 'https://www.google.nl/' },
+    { path: '/', referrer: '' },
+    { path: '/contact.html', source: origin + '/diensten.html?private-marker', referrer: origin + '/' },
+    { path: '/gratis-intake/', canonical: '/contact.html', source: 'https://www.google.nl/', referrer: 'https://www.google.nl/' },
+    { path: '/gratis-intake/', canonical: '/contact.html', source: 'https://partner.example.test/', referrer: 'https://partner.example.test/' },
+    { path: '/contact/', canonical: '/contact.html', source: 'https://www.linkedin.com/', referrer: 'https://www.linkedin.com/' },
+    { path: '/v2/contact.html', canonical: '/contact.html', source: 'https://partner.example.test/', referrer: 'https://partner.example.test/' },
+    { path: '/gratis-intake/', canonical: '/contact.html', tags: 'utm_source=google&utm_medium=cpc', referrer: '' },
+    { path: '/', tags: 'utm_source=linkedin&utm_medium=social', referrer: '' },
+    { path: '/', tags: 'utm_source=google&utm_medium=organic', referrer: '' },
+    { path: '/', tags: 'utm_source=qa-partner&utm_medium=referral', referrer: '' },
+  ];
+
+  for (const test of cases) {
+    const visit = await site(browser);
+    const tags = test.tags && test.tags + '&utm_id=qa_01&utm_campaign=' + campaign +
+      '&utm_content=bericht_1&utm_term=zoekterm-1';
+    const suffix = tags ? '?' + tags + '&private=private-marker#contactformulier' : '';
+    const canonical = test.canonical || test.path;
+    await visit.page.goto(origin + test.path + suffix, { referer: test.source });
+    await visit.page.locator('.analytics-consent').waitFor();
+    assert.equal(visit.page.url(), origin + canonical + suffix);
+    assert.deepEqual(await visit.commands(), []);
+    assert.deepEqual(visit.requests, []);
+    assert.deepEqual(await visit.cookieNames(), []);
+    if (test.canonical) {
+      assert.equal(await visit.page.evaluate(() => performance.getEntriesByType('navigation')[0].name),
+        origin + test.path + suffix);
+      assert.equal(await visit.page.locator('form[data-analytics-form="contact"]').isVisible(), true);
+    }
+
+    await visit.accept('analytics');
+    const [pageView] = await visit.events('page_view');
+    const payload = pageView[2];
+    assert.equal(payload.page_referrer, test.referrer, test.path + ' ← ' + test.source);
+    assert.equal(new URL(payload.page_location).pathname, canonical);
+    assert.deepEqual([...new URL(payload.page_location).searchParams.entries()].sort(),
+      [...new URLSearchParams(tags || '').entries()].sort());
+    assert.doesNotMatch(JSON.stringify(payload), /private-marker|#contactformulier/);
+
+    if (realTag) {
+      await eventually(() => visit.networkEvents('page_view').length === 1, 'Attribution page_view missing');
+      const [hit] = visit.networkEvents('page_view');
+      assert.equal(hit.get('tid'), 'G-J5SE521M9F');
+      assert.equal(hit.get('dl'), payload.page_location);
+      assert.equal(hit.get('dr') || '', test.referrer);
+      assert.doesNotMatch(JSON.stringify(visit.requests), /private-marker/);
+    }
+    await visit.close();
+  }
+  console.log('Herkomst: LinkedIn, partner en Google behouden hun origin. Drie contactaliassen, direct, intern en vier UTM-scenario’s geslaagd.');
+
+  const late = await site(browser);
+  await late.page.goto(origin + '/?utm_source=linkedin&utm_medium=social&utm_campaign=' + campaign);
+  await late.page.locator('.analytics-consent').waitFor();
+  await late.page.locator('footer a[href$="grip-scan.html"]').click();
+  await late.page.waitForURL(origin + '/grip-scan.html');
+  await late.page.locator('.analytics-consent').waitFor();
+  assert.deepEqual(late.requests, []);
+  assert.deepEqual(await late.cookieNames(), []);
+  assert.deepEqual(await late.page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+  await late.accept('analytics');
+  const [lateView] = await late.events('page_view');
+  assert.equal(lateView[2].page_location, origin + '/grip-scan.html');
+  assert.equal(lateView[2].page_referrer, origin + '/');
+  await late.close();
+  console.log('Late toestemming: geen bronopslag en geen meetverzoeken vóór de keuze.');
+}
+
 async function run(browser) {
+  await attribution(browser);
   const reject = await site(browser);
   await reject.page.goto(origin + landing);
   await reject.page.locator('.analytics-consent').waitFor();
@@ -137,7 +219,7 @@ async function run(browser) {
   assert.equal(view[2].page_location, origin + '/contact.html?utm_source=google&utm_medium=cpc&gclid=' + clickId);
   if (realTag) {
     await eventually(() => accept.networkEvents('page_view').length === 1, 'Ad measurement page_view missing');
-    assert.match(accept.networkEvents('page_view')[0].url, new RegExp(clickId));
+    assert.equal(new URL(accept.networkEvents('page_view')[0].get('dl')).searchParams.get('gclid'), clickId);
     assert.ok((await accept.cookieNames()).includes('_ga'));
   }
   await accept.submit();
@@ -172,6 +254,7 @@ async function run(browser) {
     assert.equal((await accept.events(event)).length, 1);
   }
   assert.equal((await accept.events('generate_lead')).length, 1);
+  assert.equal((await accept.events('contact_click'))[0][2].contact_route, 'calendly');
   console.log('Advertentiemeting: campagneparameters via redirect, één lead na succes, drie afzonderlijke contactklikken.');
 
   await accept.context.addCookies([
@@ -203,7 +286,7 @@ async function run(browser) {
   console.log('Intrekken: expliciete consentupdates, cookieopruiming, geen lead na intrekking en geen tag na herladen.');
 
   const support = await site(browser);
-  await support.page.goto(origin + '/');
+  await support.page.goto(origin + '/?utm_source=linkedin&utm_medium=social');
   await support.accept('analytics');
   const checklist = support.page.locator('form[data-analytics-form="checklist"]');
   await checklist.locator('[name="email"]').fill('private-marker@example.test');
@@ -211,13 +294,27 @@ async function run(browser) {
   await checklist.locator('.form-success.show').waitFor();
   assert.equal((await support.events('checklist_request')).length, 1);
   assert.equal((await support.events('generate_lead')).length, 0);
-  await support.page.goto(origin + '/grip-scan.html');
+  await support.page.locator('footer a[href$="grip-scan.html"]').click();
   await support.page.locator('[data-grip-scan-aanvraag]').first().click();
   await support.page.waitForURL(/\/contact\.html\?onderwerp=quickscan/);
   const scanClicks = await support.events('grip_scan_click');
   assert.equal(scanClicks.length, 1);
   assert.equal(scanClicks[0][2].cta_action, 'request_scan');
   assert.equal((await support.events('generate_lead')).length, 0);
+  await support.fillContact();
+  await support.submit();
+  await support.page.locator('.form-success.show').waitFor();
+  assert.equal((await support.events('generate_lead')).length, 1);
+  if (realTag) {
+    await eventually(() => support.networkEvents('generate_lead').length === 1,
+      'Lead missing after Grip-scan');
+    const views = support.networkEvents('page_view');
+    const landingView = views.find(hit => hit.get('dl') === origin + '/?utm_source=linkedin&utm_medium=social');
+    const contactView = views.find(hit => hit.get('dl') === origin + '/contact.html');
+    assert.ok(landingView?.get('sid'));
+    assert.equal(contactView?.get('sid'), landingView.get('sid'));
+    assert.equal(support.networkEvents('generate_lead')[0].get('sid'), landingView.get('sid'));
+  }
   const secondTab = await support.context.newPage();
   await secondTab.goto(origin + '/en/contact.html');
   await support.settings();
@@ -244,6 +341,8 @@ async function run(browser) {
 }
 
 (async () => {
+  assert.ok((await stat(path.join(root, 'gratis-intake/index.html')).catch(() => null))?.isFile(),
+    'Bouw eerst de Jekyll-site in _site of geef de uitvoermap op met ANALYTICS_SITE_ROOT.');
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   try {
     await run(browser);

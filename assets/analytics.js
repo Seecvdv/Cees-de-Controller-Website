@@ -18,14 +18,6 @@
   };
   const serviceInterests = new Set(['intro', 'interim', 'cfo', 'project', 'quickscan', 'other']);
   const positions = new Set(['mobile_menu', 'header', 'footer', 'hero', 'closer', 'body']);
-  const referrerHosts = new Set([
-    'ceesdecontroller.nl', 'www.ceesdecontroller.nl',
-    'bing.com', 'www.bing.com', 'search.yahoo.com', 'duckduckgo.com', 'www.duckduckgo.com',
-    'ecosia.org', 'www.ecosia.org', 'search.brave.com', 'startpage.com', 'www.startpage.com',
-    'chatgpt.com', 'www.chatgpt.com', 'chat.openai.com', 'gemini.google.com',
-    'claude.ai', 'www.claude.ai', 'perplexity.ai', 'www.perplexity.ai', 'copilot.microsoft.com',
-    'grok.com', 'www.grok.com', 'chat.deepseek.com', 'poe.com', 'www.meta.ai', 'meta.ai',
-  ]);
   const english = document.documentElement.lang === 'en';
   const copy = english ? {
     title: 'Cookie settings',
@@ -65,12 +57,12 @@
 
   function safeReferrer() {
     if (!document.referrer) return '';
-    const referrer = new URL(document.referrer);
-    const googleSearchHost = /^(www\.)?google\.(com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/;
-    return (['http:', 'https:'].includes(referrer.protocol) &&
-      (referrerHosts.has(referrer.hostname) || googleSearchHost.test(referrer.hostname)))
-      ? referrer.origin + '/'
-      : '';
+    try {
+      const { protocol, origin } = new URL(document.referrer);
+      return protocol === 'https:' || protocol === 'http:' ? origin + '/' : '';
+    } catch {
+      return '';
+    }
   }
 
   let preference = readPreference();
@@ -84,7 +76,6 @@
     const page = new URL(canonical.href);
     if (page.origin === productionOrigin) pageLocation = page.origin + page.pathname;
   }
-  const pageReferrer = safeReferrer();
   window[analyticsDisabled] = true;
 
   function pageContext() {
@@ -102,7 +93,7 @@
     }
     return {
       page_location: campaign.size ? pageLocation + '?' + campaign : pageLocation,
-      page_referrer: pageReferrer,
+      page_referrer: enabled ? safeReferrer() : '',
     };
   }
 
@@ -275,7 +266,7 @@
     const saved = takePendingClick();
     if (!saved || saved.destination !== pageLocation || saved.expires <= Date.now() ||
       !positions.has(saved.position) || !/^https:\/\/ceesdecontroller\.nl\/[a-z\d/.-]*$/i.test(saved.source) ||
-      pageReferrer !== productionOrigin + '/') return;
+      safeReferrer() !== productionOrigin + '/') return;
 
     const parameters = { page_location: saved.source, cta_position: saved.position };
     if (saved.action === 'contact_page') {

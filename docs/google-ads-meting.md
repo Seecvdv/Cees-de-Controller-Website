@@ -21,7 +21,9 @@ Bij een nieuw bezoek zonder keuze of met een eerdere volledige weigering blijft 
 
 Bij intrekken werkt de site de signalen van een geladen tag bij, stopt de ingetrokken meting en verwijdert de bijbehorende first-party cookies. De bezoeker kan formulieren blijven gebruiken.
 
-Gebruik de definitieve HTTPS-URL op `ceesdecontroller.nl` als advertentielandingspagina. De contact- en intake-aliassen en de oude home-, diensten-, Odoo- en Grip-scan-routes geven queryparameters met JavaScript door. Gebruik voor UTM-waarden korte campagnecodes met letters, cijfers, punt, liggend streepje of underscore. Neem geen klantgegevens, namen, e-mailadressen of vrije zoektekst op. De meetcode geeft Google-klik-ID's alleen door bij toestemming voor advertentiemeting. Voor campagneattributie moet die toestemming beschikbaar zijn op de landingspagina waar de klik-ID aanwezig is.
+Gebruik de definitieve HTTPS-URL op `ceesdecontroller.nl` als advertentielandingspagina. `/gratis-intake/`, `/contact/` en `/v2/contact.html` leveren op GitHub Pages rechtstreeks de contactpagina. De browser vervangt het adres door `/contact.html` met dezelfde query en hetzelfde anker zonder een tweede navigatie. Daardoor blijft de oorspronkelijke browserverwijzer beschikbaar. Na Analytics-toestemming gaat alleen de origin van een beschikbare HTTP(S)-verwijzer naar GA4. De overige oude routes gebruiken nog een HTML- of JavaScript-doorverwijzing die de oorspronkelijke verwijzer kan vervangen. Gebruik daarvoor rechtstreekse links naar de huidige pagina’s.
+
+Gebruik voor UTM-waarden korte campagnecodes met letters, cijfers, punt, liggend streepje of underscore. Neem geen klantgegevens, namen, e-mailadressen of vrije zoektekst op. De meetcode geeft Google-klik-ID's alleen door bij toestemming voor advertentiemeting. Wie op een volgende pagina toestemming geeft, kan de oorspronkelijke campagne missen. De site draagt campagnegegevens bij normale interne navigatie vóór toestemming niet over.
 
 ## GA4 en Google Ads instellen
 
@@ -33,13 +35,14 @@ Gebruik de definitieve HTTPS-URL op `ceesdecontroller.nl` als advertentielanding
 
 ## Verificatie
 
-De browsertest gebruikt Chrome en `playwright-core`. Installeer die dependency in een aparte testmap of zorg dat Node die via `NODE_PATH` kan vinden. Voer vanuit de repository uit:
+De browsertest gebruikt de met Jekyll gebouwde uitvoer, Chrome en `playwright-core`. Installeer die JavaScript-dependency in een aparte testmap of zorg dat Node die via `NODE_PATH` kan vinden. Bouw eerst met Jekyll (de standaardbouwer van GitHub Pages) en voer daarna vanuit de repository uit:
 
 ```sh
+jekyll build
 node tests/analytics-consent.cjs
 node tests/analytics-consent.cjs --real-tag
 ```
 
-In beide runs worden formulierverzoeken lokaal afgehandeld en meetverzoeken onderschept. In de tweede run laadt Chrome de openbare Google-tag en controleert de test ook daadwerkelijke GA4-verzoeken en cookies in de browser.
+Gebruik `ANALYTICS_SITE_ROOT` als de Jekyll-uitvoer op een andere plek staat dan `_site`. In beide runs worden formulierverzoeken lokaal afgehandeld en meetverzoeken onderschept. In de tweede run laadt Chrome de openbare Google-tag en controleert de test ook de uitgaande GA4-parameters en cookies in de browser.
 
 Controleer na publicatie in [Tag Assistant](https://developers.google.com/tag-platform/security/guides/consent-debugging) de vier toestemmingssignalen en in [GA4 DebugView](https://support.google.com/analytics/answer/7201382) één geautoriseerde testaanvraag. Controleer vervolgens in de gekoppelde Ads-account of precies één primaire actie voor de aanvraag zichtbaar is. De browsertest gebruikt een fictieve klik-ID. Google Ads-attributie voor een echte advertentieklik kan pas met een geldige advertentieklik worden geverifieerd.
