@@ -469,8 +469,8 @@
     const { kind, topic } = event.detail;
     if (kind === 'contact') {
       measure('generate_lead', { form_id: 'contact', service_interest: serviceInterests.has(topic) ? topic : 'other' });
-    } else if (kind === 'checklist') {
-      measure('checklist_request', { form_id: 'checklist' });
+    } else if (kind === 'checklist' || kind === 'balansdossier') {
+      measure('checklist_request', { form_id: kind });
     }
   });
   applyPreference();
