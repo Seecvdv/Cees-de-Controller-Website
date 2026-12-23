@@ -4,8 +4,11 @@
   const preferenceKey = 'cees.analytics-consent.v2';
   const legacyPreferenceKey = 'cees.analytics-consent.v1';
   const pendingClickKey = 'cees.analytics-pending-click.v1';
+  const bookingIdsKey = 'cees.calendly-bookings.v1';
   const preferenceDays = 180;
   const productionOrigin = 'https://ceesdecontroller.nl';
+  const calendlyOrigin = 'https://calendly.com';
+  const intakePath = '/cees-ceesdecontroller/30min';
   const analyticsDisabled = 'ga-disable-' + measurementId;
   const choices = new Set(['denied', 'analytics', 'measurement']);
   const campaignParameters = ['utm_id', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
@@ -18,6 +21,9 @@
   };
   const serviceInterests = new Set(['intro', 'interim', 'cfo', 'project', 'quickscan', 'other']);
   const positions = new Set(['mobile_menu', 'header', 'footer', 'hero', 'closer', 'body']);
+  const bookingIds = new Set();
+  let bookingDialog;
+  let widgetScript;
   const english = document.documentElement.lang === 'en';
   const copy = english ? {
     title: 'Cookie settings',
@@ -28,6 +34,11 @@
     measurement: 'Analytics and ad measurement',
     privacy: 'Privacy policy',
     privacyPath: '/en/privacy-policy.html',
+    bookingTitle: 'Book an introductory call',
+    bookingLoading: 'Loading the calendar…',
+    bookingUnavailable: 'The calendar could not load here.',
+    bookingExternal: 'Open Calendly in a new tab',
+    bookingClose: 'Close',
   } : {
     title: 'Cookie-instellingen',
     description: 'Met Google Analytics meet ik hoe bezoekers de site gebruiken. Met jouw toestemming voor advertentiemeting kan Google aanvragen ook koppelen aan advertentieklikken. Je kunt je keuze altijd wijzigen.',
@@ -37,6 +48,11 @@
     measurement: 'Analytics en advertentiemeting',
     privacy: 'Privacyverklaring',
     privacyPath: '/privacy-statement.html',
+    bookingTitle: 'Plan een kennismaking',
+    bookingLoading: 'De agenda wordt geladen…',
+    bookingUnavailable: 'De agenda kon hier niet geladen worden.',
+    bookingExternal: 'Open Calendly in een nieuw tabblad',
+    bookingClose: 'Sluiten',
   };
 
   function readPreference() {
@@ -176,7 +192,11 @@
     }
 
     if (!enabled || !adsEnabled) removeMeasurementCookies();
-    if (!enabled) takePendingClick();
+    if (!enabled) {
+      takePendingClick();
+      bookingIds.clear();
+      try { sessionStorage.removeItem(bookingIdsKey); } catch { /* Storage may be unavailable. */ }
+    }
   }
 
   function startMeasurement(consent) {
@@ -317,18 +337,114 @@
     return 'body';
   }
 
+  function loadCalendly() {
+    if (!widgetScript) {
+      widgetScript = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://assets.calendly.com/assets/external/widget.js';
+        script.referrerPolicy = 'no-referrer';
+        script.onload = resolve;
+        script.onerror = () => {
+          script.remove();
+          widgetScript = undefined;
+          reject();
+        };
+        document.head.append(script);
+      });
+    }
+    return widgetScript;
+  }
+
+  function rememberBooking(id) {
+    let stored = [];
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(bookingIdsKey));
+      if (Array.isArray(saved)) stored = saved;
+    } catch { /* Use memory. */ }
+    if (bookingIds.has(id) || stored.includes(id)) return false;
+    bookingIds.add(id);
+    try {
+      sessionStorage.setItem(bookingIdsKey, JSON.stringify([...stored.slice(-31), id]));
+    } catch { /* In-memory deduplication still works for the open page. */ }
+    return true;
+  }
+
+  function measureBooking(event) {
+    if (!bookingDialog?.open || event.origin !== calendlyOrigin ||
+        event.source !== bookingDialog.querySelector('iframe')?.contentWindow ||
+        event.data?.event !== 'calendly.event_scheduled') return;
+
+    const uri = event.data.payload?.event?.uri;
+    const id = typeof uri === 'string' &&
+      /^https:\/\/api\.calendly\.com\/(?:api\/v2\/)?scheduled_events\/([a-z\d-]{1,80})$/i.exec(uri)?.[1];
+    if (!id || bookingDialog.dataset.completed) return;
+    bookingDialog.dataset.completed = 'true';
+    if (preference?.expires <= Date.now()) syncPreference();
+    if (enabled && rememberBooking(id.toLowerCase())) measure('calendly_booking_completed');
+  }
+
+  function openBooking(event, link) {
+    if (event.type !== 'click' || event.button !== 0 || event.altKey || event.ctrlKey ||
+        event.metaKey || event.shiftKey || link.closest('.calendly-booking') ||
+        typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
+
+    event.preventDefault();
+    const dialog = document.createElement('dialog');
+    dialog.className = 'calendly-booking';
+    dialog.setAttribute('aria-labelledby', 'calendly-booking-title');
+    dialog.innerHTML = `
+      <div class="calendly-booking-bar">
+        <h2 id="calendly-booking-title">${copy.bookingTitle}</h2>
+        <button type="button" autofocus>${copy.bookingClose}</button>
+      </div>
+      <a href="${calendlyOrigin}${intakePath}" target="_blank" rel="noopener noreferrer">${copy.bookingExternal}</a>
+      <p class="calendly-booking-status" role="status">${copy.bookingLoading}</p>
+      <div class="calendly-booking-frame"></div>`;
+    const status = dialog.querySelector('[role="status"]');
+    const frame = dialog.querySelector('.calendly-booking-frame');
+    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('keydown', (key) => {
+      if (key.key === 'Escape') key.stopPropagation();
+    });
+    dialog.addEventListener('close', () => {
+      dialog.remove();
+      bookingDialog = undefined;
+      link.focus({ preventScroll: true });
+    });
+    document.body.append(dialog);
+    bookingDialog = dialog;
+    dialog.showModal();
+
+    loadCalendly().then(() => {
+      if (!dialog.open) return;
+      // The widget copies these fields from its host URL. Attribution stays on this site.
+      const url = new URL(calendlyOrigin + intakePath);
+      for (const key of [...campaignParameters, 'salesforce_uuid']) url.searchParams.set(key, '');
+      window.Calendly.initInlineWidget({ url: url.href, parentElement: frame });
+      const iframe = frame.querySelector('iframe');
+      iframe.title = copy.bookingTitle;
+      iframe.addEventListener('load', () => { status.hidden = true; }, { once: true });
+    }).catch(() => {
+      if (dialog.open) status.textContent = copy.bookingUnavailable;
+    });
+  }
+
   function measureLink(event) {
-    if (!enabled || event.defaultPrevented) return;
+    if (event.defaultPrevented) return;
     const link = event.target.closest('a[href]');
     if (!link || link.hasAttribute('hreflang') || link.closest('.language-switch')) return;
     const target = new URL(link.href);
     const parameters = { cta_position: placement(link) };
 
+    if (target.origin === calendlyOrigin && target.pathname.replace(/\/$/, '') === intakePath) {
+      measure('contact_click', { ...parameters, contact_route: 'calendly' });
+      openBooking(event, link);
+      return;
+    }
+    if (!enabled) return;
     if (target.protocol === 'mailto:') measure('email_click', parameters);
     else if (target.protocol === 'tel:') measure('phone_click', parameters);
-    else if (target.origin === 'https://calendly.com' && /^\/cees-ceesdecontroller\/30min\/?$/.test(target.pathname)) {
-      measure('contact_click', { ...parameters, contact_route: 'calendly' });
-    } else if (target.origin === location.origin) {
+    else if (target.origin === location.origin) {
       if (/^(\/en)?\/grip-scan\.html$/.test(target.pathname) || target.pathname === '/quickscan.html') {
         if (target.pathname !== location.pathname) {
           measureInternalLink(event, link, target, 'view_scan');
@@ -348,6 +464,7 @@
   document.addEventListener('auxclick', (event) => {
     if (event.button === 1) measureLink(event);
   });
+  window.addEventListener('message', measureBooking);
   document.addEventListener('site:form-accepted', (event) => {
     const { kind, topic } = event.detail;
     if (kind === 'contact') {

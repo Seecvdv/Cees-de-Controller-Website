@@ -55,6 +55,49 @@
 
 .analytics-settings-row { margin: 0 auto; padding: 1rem; text-align: center; }
 
+.calendly-booking {
+  width: min(64rem, 100% - 2rem);
+  height: min(53rem, 100dvh - 2rem);
+  max-width: 100%;
+  max-height: 100%;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: #fff;
+}
+
+.calendly-booking[open] { display: flex; flex-direction: column; }
+.calendly-booking::backdrop { background: rgb(27 38 32 / 65%); }
+html:has(.calendly-booking[open]) { overflow: hidden; }
+
+.calendly-booking-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem 0;
+}
+
+.calendly-booking-bar h2 { margin: 0; font: 650 1.1rem/1.3 var(--sans); }
+.calendly-booking-bar button {
+  min-height: 44px;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.calendly-booking > a, .calendly-booking-status { margin: 0.25rem 1rem 0.5rem; }
+.calendly-booking > a { align-self: flex-start; text-decoration: underline; }
+.calendly-booking-frame { flex: 1; min-height: 0; }
+.calendly-booking-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+@media (max-width: 600px) {
+  .calendly-booking { width: 100%; height: 100dvh; }
+}
+
 @media print {
-  .analytics-consent, .analytics-settings, .analytics-settings-row { display: none; }
+  .analytics-consent, .analytics-settings, .analytics-settings-row, .calendly-booking[open] { display: none; }
 }
