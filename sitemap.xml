@@ -8,6 +8,7 @@
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/diensten.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/diensten.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/services.html" />
   </url>
@@ -17,7 +18,7 @@
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/odoo.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/odoo.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/odoo.html" />
   </url>
@@ -27,11 +28,13 @@
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/over-cees.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/over-cees.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/about.html" />
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/contact.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/contact.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/contact.html" />
   </url>
@@ -61,11 +64,11 @@
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/blog/controller-bij-odoo-implementatie.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/blog/cashflow-runway-zelf-berekenen.html</loc>
-    <lastmod>2026-06-04</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/blog/claude-als-financieel-analist.html</loc>
@@ -77,7 +80,7 @@
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/blog/controller-vs-boekhouder.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/blog/controle-op-je-boekhouding.html</loc>
@@ -85,7 +88,7 @@
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/blog/wanneer-fractioneel-controller-zonde-van-het-geld.html</loc>
-    <lastmod>2026-05-27</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/blog/controller-aangenomen-data-chaos.html</loc>
@@ -93,6 +96,7 @@
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/privacy-statement.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/privacy-statement.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/privacy-policy.html" />
   </url>
@@ -113,6 +117,7 @@
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/en/services.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/diensten.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/services.html" />
   </url>
@@ -128,17 +133,19 @@
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/en/odoo.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/odoo.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/odoo.html" />
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/en/contact.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/contact.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/contact.html" />
   </url>
   <url>
     <loc>https://ceesdecontroller.nl/en/privacy-policy.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/privacy-statement.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/privacy-policy.html" />
   </url>
