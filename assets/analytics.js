@@ -133,6 +133,10 @@
   const main = document.querySelector('main');
   if (main) main.before(banner);
   else document.body.prepend(banner);
+  // Reserve room for the fixed banner, so it never covers the end of the page or a focused field.
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--consent-height', banner.offsetHeight + 'px');
+  }).observe(banner);
 
   const settings = document.createElement('button');
   settings.type = 'button';
@@ -155,8 +159,16 @@
     window.dataLayer.push(arguments);
   }
 
-  function removeMeasurementCookies() {
+  function removeMeasurementData() {
     if (location.origin !== productionOrigin) return;
+    if (!adsEnabled) {
+      try {
+        // The Google tag also keeps ad click IDs in localStorage (_gcl_ls).
+        for (const key of Object.keys(localStorage)) {
+          if (key.startsWith('_gcl_')) localStorage.removeItem(key);
+        }
+      } catch { /* Storage may be unavailable. */ }
+    }
     const names = document.cookie.split(';').map(cookie => cookie.trim().split('=')[0]);
     for (const name of names) {
       const analyticsCookie = name === '_ga' || name === '_ga_' + measurementId.slice(2);
@@ -191,7 +203,7 @@
       startMeasurement(consent);
     }
 
-    if (!enabled || !adsEnabled) removeMeasurementCookies();
+    if (!enabled || !adsEnabled) removeMeasurementData();
     if (!enabled) {
       takePendingClick();
       bookingIds.clear();
