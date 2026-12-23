@@ -191,6 +191,48 @@ async function attribution(browser) {
   console.log('Late toestemming: geen bronopslag en geen meetverzoeken vóór de keuze.');
 }
 
+async function bannerPlacement(browser) {
+  for (const [path, viewport] of [
+    ['/', { width: 1280, height: 800 }], ['/en/contact.html', { width: 390, height: 844 }], ['/', { width: 320, height: 568 }],
+  ]) {
+    const mobile = viewport.width < 600;
+    const visit = await site(browser, { viewport, isMobile: mobile, hasTouch: mobile });
+    await visit.page.goto(origin + path);
+    await visit.page.locator('.analytics-consent').waitFor();
+    const measureLayout = () => visit.page.evaluate(() => {
+      const banner = document.querySelector('.analytics-consent').getBoundingClientRect();
+      const buttons = [...document.querySelectorAll('[data-choice]')].map(button => button.getBoundingClientRect());
+      return {
+        gap: Math.round(innerHeight - banner.bottom), top: banner.top, height: banner.height,
+        buttonsVisible: buttons.every(({ top, bottom }) => top >= banner.top && bottom <= innerHeight),
+        footerBottom: document.querySelector('footer').getBoundingClientRect().bottom,
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    for (const end of [false, true]) {
+      await visit.page.evaluate(toEnd => scrollTo({ top: toEnd ? document.body.scrollHeight : 1200, behavior: 'instant' }), end);
+      const layout = await measureLayout();
+      assert.equal(layout.gap, 0, JSON.stringify(layout));
+      assert.equal(layout.buttonsVisible, true);
+      assert.ok(layout.height <= viewport.height / 2, JSON.stringify(layout));
+      assert.ok(layout.overflow <= 0);
+      if (end) assert.ok(layout.footerBottom <= layout.top + 1, JSON.stringify(layout));
+    }
+    if (mobile) {
+      await visit.page.locator('.hamburger').click();
+      assert.equal(await visit.page.locator('#mobile-menu a').last().evaluate(link => {
+        const { left, top, width, height } = link.getBoundingClientRect();
+        const hit = document.elementFromPoint(left + width / 2, Math.min(top + height / 2, innerHeight - 1));
+        return !hit?.closest('.analytics-consent');
+      }), true, 'Banner covers the mobile menu');
+    }
+    await visit.accept('denied');
+    assert.equal(await visit.page.evaluate(() => getComputedStyle(document.body).paddingBottom), '0px');
+    await visit.close();
+  }
+  console.log('Cookiebanner: blijft in beeld bij scrollen, laat footer en mobiel menu vrij en verdwijnt na de keuze.');
+}
+
 async function postBooking(from, page, event = 'calendly.event_scheduled', id = bookingId) {
   const received = await page.evaluate(() => {
     if (window.testMessages === undefined) {
@@ -335,6 +377,7 @@ async function calendlyWithoutConsent(browser) {
 
 async function run(browser) {
   await attribution(browser);
+  await bannerPlacement(browser);
   await calendlyBooking(browser, false);
   await calendlyBooking(browser, true);
   await calendlyWithoutConsent(browser);
@@ -427,6 +470,12 @@ async function run(browser) {
   assert.equal((await accept.events('generate_lead')).length, 1);
   console.log('Advertentiemeting: campagneparameters via redirect, één lead na succes en afzonderlijke telefoon- en e-mailklikken.');
 
+  const clickStorage = page => page.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith('_gcl_')));
+  if (realTag) await eventually(async () => (await clickStorage(accept.page)).includes('_gcl_ls'), '_gcl_ls missing');
+  await accept.page.evaluate(() => {
+    localStorage.setItem('_gcl_ls', 'test');
+    localStorage.setItem('unrelated', 'test');
+  });
   await accept.context.addCookies([
     { name: '_gcl_aw', value: 'test', domain: '.ceesdecontroller.nl', path: '/', secure: true },
     { name: '_gac_test', value: 'test', url: origin },
@@ -435,6 +484,8 @@ async function run(browser) {
   await accept.accept('analytics');
   assert.deepEqual(await accept.update(), analyticsOnly);
   assert.equal((await accept.cookieNames()).some(name => /^_gcl|^_gac/.test(name)), false);
+  assert.deepEqual(await clickStorage(accept.page), []);
+  assert.equal(await accept.page.evaluate(() => localStorage.getItem('unrelated')), 'test');
   await accept.context.addCookies([{ name: '_ga_J5SE521M9F', value: 'test', url: origin }]);
   await accept.settings();
   await accept.accept('denied');
@@ -445,15 +496,18 @@ async function run(browser) {
     detail: { kind: 'contact', topic: 'quickscan' },
   })));
   assert.equal((await accept.events('generate_lead')).length, 1);
+  // A click ID left behind by the earlier version disappears on the next visit.
+  await accept.page.evaluate(() => localStorage.setItem('_gcl_ls', 'test'));
   await accept.page.reload();
   assert.deepEqual(await accept.commands(), []);
+  assert.deepEqual(await clickStorage(accept.page), []);
   assert.equal(accept.requests.filter(request => request.script && request.url.includes('/gtag/js')).length, 1);
   await accept.fillContact();
   await accept.submit();
   await accept.page.locator('.form-success.show').waitFor();
   assert.equal((await accept.events('generate_lead')).length, 0);
   await accept.close();
-  console.log('Intrekken: expliciete consentupdates, cookieopruiming, geen lead na intrekking en geen tag na herladen.');
+  console.log('Intrekken: expliciete consentupdates, opruiming van cookies en klik-ID’s, geen lead na intrekking en geen tag na herladen.');
 
   const support = await site(browser);
   await support.page.goto(origin + '/?utm_source=linkedin&utm_medium=social');
