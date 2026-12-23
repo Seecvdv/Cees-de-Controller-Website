@@ -7,6 +7,11 @@ const root = path.resolve(process.env.ANALYTICS_SITE_ROOT || path.join(__dirname
 const origin = 'https://ceesdecontroller.nl';
 const preview = 'https://preview.example.test';
 const realTag = process.argv.includes('--real-tag');
+const calendly = 'https://calendly.com';
+const bookingEvent = 'calendly_booking_completed';
+const bookingKey = 'cees.calendly-bookings.v1';
+const bookingId = 'private-booking-id';
+const bookingCta = 'a[href^="https://calendly.com/cees-ceesdecontroller/30min"]';
 const clickId = 'Cj0KCQjAieusBhCqARIsABCONSENTTEST1234567890';
 const landing = '/contact.html?utm_source=google&utm_medium=cpc&gclid=' + clickId +
   '&email=private-marker%40example.test&utm_content=private-marker%40example.test';
@@ -31,6 +36,7 @@ async function site(browser, options) {
   const posts = [];
   const errors = [];
   const replies = [];
+  const widgetRequests = [];
   await context.route('**/*', async route => {
     const request = route.request();
     const url = new URL(request.url());
@@ -45,6 +51,27 @@ async function site(browser, options) {
       posts.push(request.postData());
       const success = replies.shift() ?? true;
       return route.fulfill({ json: { success }, headers: { 'Access-Control-Allow-Origin': origin } });
+    }
+
+    if (url.href === 'https://assets.calendly.com/assets/external/widget.js') {
+      widgetRequests.push(url);
+      return route.fulfill({ contentType: 'application/javascript', body: `
+        window.Calendly = { initInlineWidget({ url, parentElement }) {
+          const target = new URL(url);
+          const inherited = new URLSearchParams(location.search);
+          for (const [key, value] of inherited) {
+            if (/^(utm_(campaign|source|medium|content|term)|salesforce_uuid)$/.test(key) &&
+                !target.searchParams.has(key)) target.searchParams.set(key, value);
+          }
+          const frame = document.createElement('iframe');
+          frame.src = target.href;
+          parentElement.append(frame);
+        } };`,
+      });
+    }
+    if (url.origin === calendly) {
+      widgetRequests.push(url);
+      return route.fulfill({ contentType: 'text/html', body: '<title>Calendly test fixture</title>' });
     }
 
     if (/(google-analytics|googletagmanager|doubleclick|googleadservices|googlesyndication)\.com$/.test(url.hostname) ||
@@ -87,7 +114,7 @@ async function site(browser, options) {
     assert.deepEqual(errors, []);
     await context.close();
   };
-  return { context, page, requests, posts, replies, commands, events, update, accept, settings, cookieNames, networkEvents, fillContact, submit, close };
+  return { context, page, requests, posts, replies, widgetRequests, commands, events, update, accept, settings, cookieNames, networkEvents, fillContact, submit, close };
 }
 
 async function attribution(browser) {
@@ -164,8 +191,153 @@ async function attribution(browser) {
   console.log('Late toestemming: geen bronopslag en geen meetverzoeken vóór de keuze.');
 }
 
+async function postBooking(from, page, event = 'calendly.event_scheduled', id = bookingId) {
+  const received = await page.evaluate(() => {
+    if (window.testMessages === undefined) {
+      window.testMessages = 0;
+      window.addEventListener('message', ({ data }) => {
+        if (data?.event?.startsWith('calendly.')) window.testMessages++;
+      });
+    }
+    return window.testMessages;
+  });
+  await from.evaluate(({ event, id }) => parent.postMessage({
+    event,
+    payload: {
+      event: { uri: 'https://api.calendly.com/scheduled_events/' + id },
+      invitee: { uri: 'private-invitee-id', email: 'private-marker@example.test', name: 'Private-marker' },
+    },
+  }, 'https://ceesdecontroller.nl'), { event, id });
+  await page.waitForFunction(received => window.testMessages > received, received);
+}
+
+async function calendlyBooking(browser, mobile) {
+  const visit = await site(browser, mobile ? {
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+  } : { viewport: { width: 1440, height: 900 } });
+  const { page } = visit;
+  const path = mobile ? '/en/contact.html' : '/contact.html';
+  const campaign = '?utm_source=google&utm_medium=cpc&utm_campaign=qa_intake';
+  const url = origin + path + campaign + '&gclid=' + clickId +
+    '&utm_content=private-marker%40example.test&salesforce_uuid=private-marker';
+  await page.goto(url);
+  assert.deepEqual(visit.widgetRequests, []);
+  await visit.accept(mobile ? 'analytics' : 'measurement');
+  const dialog = page.getByRole('dialog');
+  const cta = mobile ? page.locator('#mobile-menu').locator(bookingCta) : page.locator(bookingCta).first();
+  const open = async () => {
+    if (mobile && !await cta.isVisible()) await page.locator('#hamburger').click();
+    await cta.click();
+    await dialog.waitFor();
+    const iframe = await dialog.locator('iframe').elementHandle();
+    const frame = await iframe.contentFrame();
+    await frame.waitForURL(/calendly\.com/);
+    return frame;
+  };
+  const close = async () => {
+    await dialog.getByRole('button', { name: /sluiten|close/i }).click();
+    await dialog.waitFor({ state: 'hidden' });
+  };
+  let frame = await open();
+  assert.equal(page.url(), url, 'Widget changed the website location');
+  const bounds = await dialog.boundingBox();
+  assert.ok(bounds.width <= page.viewportSize().width && bounds.height <= page.viewportSize().height);
+  assert.equal(new URL(frame.url()).searchParams.get('utm_source'), '');
+  assert.doesNotMatch(frame.url(), /private-marker|qa_intake|gclid|hide_gdpr_banner/i);
+  const clicks = await visit.events('contact_click');
+  assert.equal(clicks.length, 1);
+  assert.equal(clicks[0][2].contact_route, 'calendly');
+  await postBooking(frame, page, 'calendly.date_and_time_selected');
+  await close();
+  await page.waitForFunction(() => document.activeElement?.href?.startsWith('https://calendly.com/'));
+  assert.equal((await visit.events(bookingEvent)).length, 0);
+
+  frame = await open();
+  const otherFrame = await page.evaluateHandle(url => {
+    const iframe = document.createElement('iframe');
+    iframe.hidden = true;
+    iframe.src = url;
+    document.body.append(iframe);
+    return iframe;
+  }, frame.url());
+  const unrelated = await otherFrame.asElement().contentFrame();
+  await unrelated.waitForURL(/calendly\.com/);
+  await postBooking(unrelated, page);
+  await postBooking(page, page);
+  await postBooking(frame, page, 'calendly.event_scheduled', 'invalid/path');
+  assert.equal((await visit.events(bookingEvent)).length, 0);
+  await postBooking(frame, page);
+  await postBooking(frame, page);
+  const [booked, ...duplicates] = await visit.events(bookingEvent);
+  assert.deepEqual(duplicates, []);
+  assert.deepEqual(booked[2], {
+    page_location: origin + path + campaign + (mobile ? '' : '&gclid=' + clickId),
+    page_referrer: '', send_to: 'G-J5SE521M9F',
+  });
+  assert.equal((await visit.events('generate_lead')).length, 0);
+  if (realTag) {
+    await eventually(() => visit.networkEvents(bookingEvent).length === 1, 'Expected one booking hit');
+    const hit = visit.networkEvents(bookingEvent)[0];
+    const landingView = visit.networkEvents('page_view')[0];
+    assert.ok(landingView?.get('sid'));
+    assert.equal(hit.get('sid'), landingView.get('sid'));
+    assert.equal(hit.get('dl'), booked[2].page_location);
+  }
+  assert.doesNotMatch(JSON.stringify([await visit.commands(), visit.requests]), /private-marker|private-booking-id|private-invitee-id/i);
+
+  await page.reload();
+  frame = await open();
+  await postBooking(frame, page);
+  assert.equal((await visit.events(bookingEvent)).length, 0);
+  await close();
+  frame = await open();
+  await postBooking(frame, page, 'calendly.event_scheduled', 'second-booking');
+  assert.equal((await visit.events(bookingEvent)).length, 1);
+  await close();
+  await visit.settings();
+  await visit.accept('denied');
+  assert.equal(await page.evaluate(key => sessionStorage.getItem(key), bookingKey), null);
+  frame = await open();
+  await postBooking(frame, page, 'calendly.event_scheduled', 'third-booking');
+  assert.equal((await visit.events(bookingEvent)).length, 1);
+  assert.equal(await page.evaluate(key => sessionStorage.getItem(key), bookingKey), null);
+  await visit.close();
+  console.log(`Calendly ${mobile ? 'mobiel EN' : 'desktop NL'}: klik, afbreken, bevestiging, dubbele en ongeldige berichten, campagne en intrekken.`);
+}
+
+async function calendlyWithoutConsent(browser) {
+  const visit = await site(browser);
+  const { page } = visit;
+  await page.goto(origin + '/contact.html');
+  const cta = page.locator(bookingCta).first();
+  await cta.click();
+  const dialog = page.getByRole('dialog');
+  const frame = await dialog.locator('iframe').elementHandle().then(frame => frame.contentFrame());
+  await frame.waitForURL(/calendly\.com/);
+  await postBooking(frame, page);
+  assert.deepEqual(visit.requests, []);
+  assert.deepEqual(await visit.commands(), []);
+  assert.equal(await page.evaluate(key => sessionStorage.getItem(key), bookingKey), null);
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  await visit.accept('denied');
+  await page.reload();
+  await visit.context.route('https://assets.calendly.com/assets/external/widget.js', route => route.abort());
+  await cta.click();
+  await dialog.getByText('De agenda kon hier niet geladen worden.').waitFor();
+  const fallback = dialog.getByRole('link');
+  assert.equal(await fallback.getAttribute('href'), calendly + '/cees-ceesdecontroller/30min');
+  assert.equal(await fallback.getAttribute('target'), '_blank');
+  assert.deepEqual(visit.requests, []);
+  await visit.close();
+  console.log('Calendly zonder keuze: boeken zonder Google-verkeer. Bij een geblokkeerde widget blijft de boekingslink bereikbaar.');
+}
+
 async function run(browser) {
   await attribution(browser);
+  await calendlyBooking(browser, false);
+  await calendlyBooking(browser, true);
+  await calendlyWithoutConsent(browser);
   const reject = await site(browser);
   await reject.page.goto(origin + landing);
   await reject.page.locator('.analytics-consent').waitFor();
@@ -244,8 +416,7 @@ async function run(browser) {
     assert.doesNotMatch(JSON.stringify(accept.requests), /private-marker/i);
   }
 
-  for (const [selector, event] of [['a[href^="tel:"]', 'phone_click'], ['a[href^="mailto:"]', 'email_click'],
-    ['a[href^="https://calendly.com/cees"]', 'contact_click']]) {
+  for (const [selector, event] of [['a[href^="tel:"]', 'phone_click'], ['a[href^="mailto:"]', 'email_click']]) {
     await accept.page.locator(selector).first().evaluate(link => {
       // Remove the destination's default action after the analytics listener.
       document.addEventListener('click', event => event.preventDefault(), { once: true });
@@ -254,8 +425,7 @@ async function run(browser) {
     assert.equal((await accept.events(event)).length, 1);
   }
   assert.equal((await accept.events('generate_lead')).length, 1);
-  assert.equal((await accept.events('contact_click'))[0][2].contact_route, 'calendly');
-  console.log('Advertentiemeting: campagneparameters via redirect, één lead na succes, drie afzonderlijke contactklikken.');
+  console.log('Advertentiemeting: campagneparameters via redirect, één lead na succes en afzonderlijke telefoon- en e-mailklikken.');
 
   await accept.context.addCookies([
     { name: '_gcl_aw', value: 'test', domain: '.ceesdecontroller.nl', path: '/', secure: true },
