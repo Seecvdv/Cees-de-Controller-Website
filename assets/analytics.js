@@ -19,7 +19,7 @@
     ad_user_data: 'denied',
     ad_personalization: 'denied',
   };
-  const serviceInterests = new Set(['intro', 'interim', 'cfo', 'project', 'quickscan', 'other']);
+  const serviceInterests = new Set(['intro', 'interim', 'cfo', 'project', 'jaarafsluiting', 'quickscan', 'other']);
   const positions = new Set(['mobile_menu', 'header', 'footer', 'hero', 'closer', 'body']);
   const bookingIds = new Set();
   let bookingDialog;

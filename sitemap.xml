@@ -12,6 +12,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ceesdecontroller.nl/en/services.html" />
   </url>
   <url>
+    <loc>https://ceesdecontroller.nl/jaarafsluiting.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
     <loc>https://ceesdecontroller.nl/odoo.html</loc>
     <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://ceesdecontroller.nl/odoo.html" />
