@@ -115,6 +115,7 @@
                 <option value="interim" data-heading="Bespreek een interim-opdracht">Interim finance</option>
                 <option value="cfo" data-heading="Bespreek Fractional CFO-inzet">Fractional CFO</option>
                 <option value="project" data-heading="Bespreek een Finance &amp; Data project">Finance &amp; Data project</option>
+                <option value="odoo" data-heading="Bespreek je Odoo-vraag">Odoo finance</option>
                 <option value="jaarafsluiting" data-heading="Bespreek je jaarafsluiting">Jaarafsluiting</option>
                 <option value="quickscan" data-heading="Vraag de Grip-scan aan">Grip-scan</option>
                 <option value="other">Anders</option>
@@ -125,6 +126,15 @@
               <p id="bericht-privacy" class="form-note">Deel hier geen vertrouwelijke financiële gegevens. Daarvoor spreken we eerst een geschikt kanaal af.</p>
               <textarea id="bericht" data-contact-message name="bericht" aria-describedby="bericht-privacy" required></textarea>
             </div>
+            <div class="field"><label for="gevonden-via">Hoe heb je mij gevonden?</label><select id="gevonden-via" name="gevonden_via">
+                <option value="">Kies een antwoord (niet verplicht)</option>
+                <option>Google</option>
+                <option>LinkedIn</option>
+                <option>Via iemand die ik ken</option>
+                <option>Via Odoo of een Odoo-partner</option>
+                <option>ChatGPT, Claude of een andere AI-tool</option>
+                <option>Anders</option>
+              </select></div>
             <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr" />
             <input type="hidden" name="from_name" value="Cees de Controller website" />
             <input type="hidden" id="berichtonderwerp" name="subject" value="Bericht via contactformulier" />

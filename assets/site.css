@@ -62,6 +62,7 @@ section { padding: 6rem 0; }
 .sr { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 a.sr:focus { position: fixed; left: 1rem; top: 1rem; z-index: 40; width: auto; height: auto; padding: 0.75rem 1rem; background: var(--paper); }
 main[id] { scroll-margin-top: 76px; }
+main :is(h2, h3)[id] { scroll-margin-top: 6rem; }
 
 /* Knoppen en links */
 .btn { display: inline-block; padding: 1rem 1.6rem; font: 500 1rem/1 var(--sans); background: var(--green);

@@ -423,6 +423,29 @@ async function run(browser) {
   await analytics.close();
   console.log('Alleen Analytics: correcte signalen, Engels mobiel en één formulierlead. Opwaarderen herhaalt geen page_view.');
 
+  for (const [landingPage, contactLink, answer, interest] of [
+    ['/odoo.html', '.page-head a[href*="onderwerp=odoo"]', 'LinkedIn', 'odoo'],
+    ['/en/odoo.html', '.page-head a[href*="topic=odoo"]', 'LinkedIn', 'odoo'],
+    ['/diensten.html#per-maand', '#per-maand a[href*="onderwerp=cfo"]', '', 'cfo'],
+  ]) {
+    const lead = await site(browser);
+    await lead.page.goto(origin + landingPage);
+    await lead.accept('analytics');
+    await lead.page.locator(contactLink).click();
+    await lead.page.waitForURL(/\/contact\.html\?/);
+    await lead.fillContact();
+    if (answer) await lead.page.locator('[name="gevonden_via"]').selectOption(answer);
+    await lead.submit();
+    await lead.page.locator('.form-success.show').waitFor();
+    assert.equal(lead.posts.length, 1);
+    assert.equal(lead.posts[0].includes('LinkedIn'), Boolean(answer));
+    const [event] = await lead.events('generate_lead');
+    assert.equal(event[2].service_interest, interest);
+    assert.doesNotMatch(JSON.stringify(await lead.commands()), /LinkedIn|private-marker/i);
+    await lead.close();
+  }
+  console.log('Landingspagina’s Odoo en Fractional CFO: eigen onderwerp per aanvraag. Het antwoord op de herkomstvraag gaat niet naar Google.');
+
   const accept = await site(browser);
   await accept.page.goto(origin + '/gratis-intake/' + landing.slice('/contact.html'.length) + '&onderwerp=quickscan#contactformulier');
   await accept.page.waitForURL(/\/contact\.html\?/);

@@ -2,7 +2,7 @@
 
 ## Conversiedoel
 
-Gebruik `calendly_booking_completed` als primaire conversie voor de campagne die op geboekte intakes stuurt. Het Nederlandse en Engelse contactformulier versturen `generate_lead` na bevestiging door Web3Forms. Een Grip-scan-aanvraag gebruikt dezelfde gebeurtenis met `service_interest=quickscan`.
+Gebruik `calendly_booking_completed` als primaire conversie voor de campagne die op geboekte intakes stuurt. Het Nederlandse en Engelse contactformulier versturen `generate_lead` na bevestiging door Web3Forms. Een Grip-scan-aanvraag gebruikt dezelfde gebeurtenis met `service_interest=quickscan`. Aanvragen via de Odoo-pagina krijgen `service_interest=odoo` en aanvragen via het blok Fractional CFO `service_interest=cfo`, zodat je de twee advertentiegroepen uit elkaar houdt. Het antwoord op ‘Hoe heb je mij gevonden?’ staat alleen in de e-mail en gaat niet naar Google.
 
 | Gebeurtenis | Gebruik |
 |---|---|
