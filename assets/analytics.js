@@ -396,10 +396,12 @@
     if (!id || bookingDialog.dataset.completed) return;
     bookingDialog.dataset.completed = 'true';
     if (preference?.expires <= Date.now()) syncPreference();
-    if (enabled && rememberBooking(id.toLowerCase())) measure('calendly_booking_completed');
+    if (enabled && rememberBooking(id.toLowerCase())) {
+      measure('calendly_booking_completed', { service_interest: bookingDialog.dataset.serviceInterest });
+    }
   }
 
-  function openBooking(event, link) {
+  function openBooking(event, link, interest) {
     if (event.type !== 'click' || event.button !== 0 || event.altKey || event.ctrlKey ||
         event.metaKey || event.shiftKey || link.closest('.calendly-booking') ||
         typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
@@ -407,6 +409,7 @@
     event.preventDefault();
     const dialog = document.createElement('dialog');
     dialog.className = 'calendly-booking';
+    dialog.dataset.serviceInterest = interest;
     dialog.setAttribute('aria-labelledby', 'calendly-booking-title');
     dialog.innerHTML = `
       <div class="calendly-booking-bar">
@@ -453,8 +456,11 @@
     const parameters = { cta_position: placement(link) };
 
     if (target.origin === calendlyOrigin && target.pathname.replace(/\/$/, '') === intakePath) {
-      measure('contact_click', { ...parameters, contact_route: 'calendly' });
-      openBooking(event, link);
+      // Same values as the contact form. General buttons have no service of their own.
+      const service = link.dataset.serviceInterest;
+      const interest = serviceInterests.has(service) ? service : 'intro';
+      measure('contact_click', { ...parameters, contact_route: 'calendly', service_interest: interest });
+      openBooking(event, link, interest);
       return;
     }
     if (!enabled) return;

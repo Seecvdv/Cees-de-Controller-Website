@@ -340,7 +340,7 @@ async function calendlyBooking(browser, mobile) {
   assert.deepEqual(duplicates, []);
   assert.deepEqual(booked[2], {
     page_location: origin + path + campaign + (mobile ? '' : '&gclid=' + clickId),
-    page_referrer: '', send_to: 'G-J5SE521M9F',
+    page_referrer: '', service_interest: 'intro', send_to: 'G-J5SE521M9F',
   });
   assert.equal((await visit.events('generate_lead')).length, 0);
   if (realTag) {
@@ -371,6 +371,37 @@ async function calendlyBooking(browser, mobile) {
   assert.equal(await page.evaluate(key => sessionStorage.getItem(key), bookingKey), null);
   await visit.close();
   console.log(`Calendly ${mobile ? 'mobiel EN' : 'desktop NL'}: klik, afbreken, bevestiging, dubbele en ongeldige berichten, campagne en intrekken.`);
+}
+
+async function bookingInterest(browser) {
+  for (const [path, buttons] of [
+    ['/diensten.html', [['#interim-finance', 'interim'], ['#per-maand', 'cfo'], ['.page-head', 'intro']]],
+    ['/en/services.html', [['#interim-finance', 'interim'], ['#fractional-cfo', 'cfo'], ['.page-head', 'intro']]],
+    ['/odoo.html', [['.page-head', 'odoo'], ['.closer', 'odoo'], ['.nav', 'intro']]],
+    ['/en/odoo.html', [['.page-head', 'odoo'], ['.closer', 'odoo']]],
+    ['/jaarafsluiting.html', [['.page-head', 'jaarafsluiting'], ['.closer', 'jaarafsluiting']]],
+    ['/grip-scan.html', [['.page-head', 'quickscan'], ['.closer', 'quickscan']]],
+  ]) {
+    const visit = await site(browser);
+    await visit.page.goto(origin + path);
+    await visit.accept('analytics');
+    for (const [index, [area, interest]] of buttons.entries()) {
+      await visit.page.locator(area).locator(bookingCta).first().click();
+      const dialog = visit.page.getByRole('dialog');
+      const frame = await dialog.locator('iframe').elementHandle().then(frame => frame.contentFrame());
+      await frame.waitForURL(/calendly\.com/);
+      await postBooking(frame, visit.page, 'calendly.event_scheduled', 'booking-' + index);
+      for (const event of ['contact_click', bookingEvent]) {
+        const sent = await visit.events(event);
+        assert.equal(sent.length, index + 1, path + area + ' ' + event);
+        assert.equal(sent[index][2].service_interest, interest, path + area + ' ' + event);
+      }
+      await dialog.getByRole('button', { name: /sluiten|close/i }).click();
+      await dialog.waitFor({ state: 'hidden' });
+    }
+    await visit.close();
+  }
+  console.log('Boekingen: de dienst achter de knop gaat mee met de klik en de bevestigde boeking. Algemene knoppen melden intro.');
 }
 
 async function calendlyWithoutConsent(browser) {
@@ -406,6 +437,7 @@ async function run(browser) {
   await bannerPlacement(browser);
   await calendlyBooking(browser, false);
   await calendlyBooking(browser, true);
+  await bookingInterest(browser);
   await calendlyWithoutConsent(browser);
   const reject = await site(browser);
   await reject.page.goto(origin + landing);
