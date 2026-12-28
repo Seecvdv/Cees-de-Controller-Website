@@ -189,6 +189,32 @@ async function attribution(browser) {
   assert.equal(lateView[2].page_referrer, origin + '/');
   await late.close();
   console.log('Late toestemming: geen bronopslag en geen meetverzoeken vóór de keuze.');
+
+  // Auto-tagging without UTM values: the paid visit must not end up as organic Google traffic.
+  for (const [choice, tags, expected] of [
+    ['analytics', 'gclid=' + clickId, 'utm_source=google&utm_medium=cpc'],
+    ['analytics', 'wbraid=test-1', 'utm_source=google&utm_medium=cpc'],
+    ['analytics', 'utm_source=google&utm_medium=cpc&utm_campaign=cfo&gclid=' + clickId, 'utm_source=google&utm_medium=cpc&utm_campaign=cfo'],
+    ['measurement', 'gclid=' + clickId, 'gclid=' + clickId],
+  ]) {
+    const ad = await site(browser);
+    await ad.page.goto(origin + '/odoo.html?' + tags, { referer: 'https://www.google.com/' });
+    await ad.accept(choice);
+    assert.equal((await ad.events('page_view'))[0][2].page_location, origin + '/odoo.html?' + expected, choice + ' ' + tags);
+    if (realTag) {
+      await eventually(() => ad.networkEvents('page_view').length === 1, 'Ad click page_view missing');
+      assert.equal(ad.networkEvents('page_view')[0].get('dl'), origin + '/odoo.html?' + expected);
+      if (choice === 'analytics') assert.doesNotMatch(JSON.stringify(ad.requests), new RegExp(clickId));
+    }
+    await ad.close();
+  }
+  console.log('Autocodering: een advertentieklik blijft google / cpc bij alleen Analytics, zonder klik-ID.');
+
+  const moved = await site(browser);
+  await moved.page.goto(origin + '/blog/controller-vs-boekhouder-vs-accountant.html?utm_source=linkedin&utm_medium=social');
+  await moved.page.waitForURL(origin + '/blog/controller-vs-boekhouder.html?utm_source=linkedin&utm_medium=social');
+  await moved.close();
+  console.log('Verplaatst artikel: campagneparameters blijven behouden.');
 }
 
 async function bannerPlacement(browser) {
@@ -445,6 +471,18 @@ async function run(browser) {
     await lead.close();
   }
   console.log('Landingspagina’s Odoo en Fractional CFO: eigen onderwerp per aanvraag. Het antwoord op de herkomstvraag gaat niet naar Google.');
+
+  const switched = await site(browser);
+  await switched.page.goto(origin + '/contact.html?onderwerp=jaarafsluiting#contactformulier');
+  await switched.accept('analytics');
+  await switched.page.locator('.nav .language-switch a').click();
+  await switched.page.waitForURL(/\/en\/contact\.html\?topic=jaarafsluiting/);
+  await switched.fillContact();
+  await switched.submit();
+  await switched.page.locator('.form-success.show').waitFor();
+  assert.equal((await switched.events('generate_lead'))[0][2].service_interest, 'jaarafsluiting');
+  await switched.close();
+  console.log('Taalwissel: het onderwerp jaarafsluiting blijft behouden.');
 
   const accept = await site(browser);
   await accept.page.goto(origin + '/gratis-intake/' + landing.slice('/contact.html'.length) + '&onderwerp=quickscan#contactformulier');

@@ -106,6 +106,10 @@
         const value = query.get(key);
         if (/^[a-z\d_-]{1,512}$/i.test(value ?? '')) campaign.set(key, value);
       }
+    } else if (enabled && !campaign.has('utm_source') && adClickParameters.some(key => query.get(key))) {
+      // The click ID stays in the browser. Without this label GA4 counts the ad visit as organic.
+      campaign.set('utm_source', 'google');
+      campaign.set('utm_medium', 'cpc');
     }
     return {
       page_location: campaign.size ? pageLocation + '?' + campaign : pageLocation,
